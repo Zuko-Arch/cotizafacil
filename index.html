@@ -1,12 +1,133 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>video</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>CotizaFácil — Generador Gratis de Cotizaciones en PDF, Word y Excel</title>
+    <meta
+      name="description"
+      content="Crea cotizaciones, presupuestos, facturas proforma y recibos profesionales gratis e ilimitados desde tu navegador. Exporta a PDF sin marcas de agua, Word (.docx) y Excel (.xlsx) con fórmulas. 100% privado y sin registro."
+    />
+    <meta
+      name="keywords"
+      content="generador de cotizaciones gratis, crear cotizacion pdf, presupuesto online gratis, factura proforma, cotizacion word excel, cotizaciones freelancers emprendedores"
+    />
+    <meta name="author" content="CotizaFácil" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#2563EB" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_LA" />
+    <meta property="og:site_name" content="CotizaFácil" />
+    <meta property="og:title" content="CotizaFácil — Generador Gratis de Cotizaciones Profesionales" />
+    <meta
+      property="og:description"
+      content="Diseña y descarga cotizaciones en PDF, Word y Excel con tu logo, colores de marca y firma digital. 100% gratis, ilimitado y privado en tu navegador."
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CotizaFácil — Generador Gratis de Cotizaciones Profesionales" />
+    <meta
+      name="twitter:description"
+      content="Crea cotizaciones profesionales en minutos y exporta a PDF, Word y Excel sin marcas de agua ni registro."
+    />
+
+    <!-- Google Fonts para plantillas (Sans, Serif, Mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!--
+      GOOGLE ADSENSE:
+      Cuando te aprueben tu cuenta de AdSense, descomenta la siguiente línea
+      y reemplaza ca-pub-XXXXXXXXXXXXXXXX con tu ID de editor real:
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+    -->
+
+    <!-- Datos Estructurados JSON-LD: SoftwareApplication -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "CotizaFácil",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "es",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Generador web gratuito e ilimitado de cotizaciones, presupuestos, facturas proforma y recibos profesionales con exportación local a PDF, Word (.docx) y Excel (.xlsx).",
+        "featureList": [
+          "Extracción automática de colores corporativos desde el logotipo",
+          "Exportación a PDF sin marcas de agua",
+          "Exportación a Word (.docx) editable",
+          "Exportación a Excel (.xlsx) con estilos y fórmulas reales",
+          "Firma digital a mano alzada o sello PNG",
+          "Almacenamiento 100% local en el navegador sin registro"
+        ]
+      }
+    </script>
+
+    <!-- Datos Estructurados JSON-LD: FAQPage -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿CotizaFácil es realmente gratis e ilimitado?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Puedes crear y descargar cotizaciones ilimitadas en PDF, Word (.docx) y Excel (.xlsx) sin marcas de agua, sin suscripciones y sin crear una cuenta. El proyecto se sostiene mediante anuncios discretos que no interrumpen tu trabajo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Dónde se guardan mis datos, mi logo y las cotizaciones de mis clientes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Todo se procesa y guarda exclusivamente en tu propio navegador mediante localStorage e IndexedDB. Ningún dato comercial, cliente, precio o logotipo se envía a servidores externos."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Puedo editar los archivos descargados en Word o Excel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. El archivo Word (.docx) incluye tablas editables, tu logotipo, firma y colores corporativos. El archivo Excel (.xlsx) incluye fórmulas reales de multiplicación y suma que se recalculan automáticamente si modificas cantidades o precios."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo transfiero mi historial y catálogo a otra computadora?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Desde el botón Historial / Respaldo JSON en la barra superior puedes descargar un archivo .json con toda tu configuración, servicios frecuentes e historial, e importarlo en cualquier otro dispositivo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Sirve para impuestos y monedas de Latinoamérica y España?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Incluye 20 monedas (USD, EUR, MXN, COP, ARS, CLP, PEN, GTQ, SVC, CRC, DOP, entre otras), etiqueta fiscal editable (NIT, DUI, RFC, RUC, RUT, CIF) y cálculo flexible de impuestos globales o por renglón."
+            }
+          }
+        ]
+      }
+    </script>
   </head>
-  <body>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

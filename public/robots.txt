@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Reemplaza tu-dominio.com por tu dominio real al publicar
+Sitemap: https://tu-dominio.com/sitemap.xml
