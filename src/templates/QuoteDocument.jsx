@@ -256,7 +256,7 @@ const QuoteDocument = forwardRef(function QuoteDocument({ quote, profile }, ref)
   return (
     <div
       ref={ref}
-      className={`quote-paper bg-white text-slate-900 shadow-xl rounded-sm overflow-hidden flex flex-col justify-between ${fontObj.className}`}
+      className={`quote-paper bg-white text-slate-900 shadow-[0_12px_36px_rgba(15,23,42,0.1)] border border-slate-200/80 rounded-sm overflow-hidden flex flex-col justify-between ${fontObj.className}`}
       style={{
         width: `${paper.widthPx}px`,
         minHeight: `${paper.minHeightPx}px`,
@@ -436,24 +436,24 @@ const QuoteDocument = forwardRef(function QuoteDocument({ quote, profile }, ref)
                     <td className={`py-3 px-2.5 text-center text-slate-600 align-top ${cellBorder}`}>
                       {item.unit || '—'}
                     </td>
-                    <td className={`py-3 px-2.5 text-right font-medium text-slate-800 align-top ${cellBorder}`}>
+                    <td className={`py-3 px-2.5 text-right font-medium text-slate-800 align-top tabular-nums ${cellBorder}`}>
                       {item.quantity}
                     </td>
-                    <td className={`py-3 px-2.5 text-right text-slate-700 align-top whitespace-nowrap ${cellBorder}`}>
+                    <td className={`py-3 px-2.5 text-right text-slate-700 align-top whitespace-nowrap tabular-nums ${cellBorder}`}>
                       {fmt(item.unitPrice)}
                     </td>
                     {showItemDiscount && (
-                      <td className={`py-3 px-2 text-right text-slate-600 align-top ${cellBorder}`}>
+                      <td className={`py-3 px-2 text-right text-slate-600 align-top tabular-nums ${cellBorder}`}>
                         {Number(item.discountPercent) > 0 ? `${item.discountPercent}%` : '—'}
                       </td>
                     )}
                     {showItemTax && (
-                      <td className={`py-3 px-2 text-right text-slate-600 align-top ${cellBorder}`}>
+                      <td className={`py-3 px-2 text-right text-slate-600 align-top tabular-nums ${cellBorder}`}>
                         {item.taxRate || 0}%
                       </td>
                     )}
                     <td
-                      className={`py-3 px-3 text-right font-semibold align-top whitespace-nowrap ${cellBorder} ${
+                      className={`py-3 px-3 text-right font-semibold align-top whitespace-nowrap tabular-nums ${cellBorder} ${
                         isOpt ? 'text-amber-800 italic' : 'text-slate-900'
                       }`}
                     >
@@ -481,7 +481,7 @@ const QuoteDocument = forwardRef(function QuoteDocument({ quote, profile }, ref)
             </div>
 
             <div className="w-72 shrink-0 text-xs doc-body-text">
-              <div className="space-y-1.5 pb-2.5 border-b border-slate-200">
+              <div className="space-y-1.5 pb-2.5 border-b border-slate-200 tabular-nums">
                 <div className="flex justify-between text-slate-600">
                   <span>Subtotal</span>
                   <span className="font-medium text-slate-900">{fmt(totals.subtotal)}</span>
@@ -519,7 +519,7 @@ const QuoteDocument = forwardRef(function QuoteDocument({ quote, profile }, ref)
               </div>
 
               <div
-                className={`mt-2.5 px-3.5 py-2.5 flex items-center justify-between ${
+                className={`mt-2.5 px-3.5 py-2.5 flex items-center justify-between tabular-nums ${
                   isMinimal ? 'border-t-2 border-b-2' : 'rounded-md'
                 }`}
                 style={

@@ -17,9 +17,9 @@ export default function CookieBanner() {
     <div
       role="dialog"
       aria-label="Consentimiento de cookies"
-      className="fixed bottom-4 left-4 right-4 z-40 mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-md shadow-2xl p-4 sm:px-5 sm:py-4 print:hidden no-print"
+      className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-md z-40 rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-md shadow-2xl p-4 print:hidden no-print"
     >
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col gap-3">
         <div className="flex items-start gap-3">
           <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 mt-0.5">
             <Cookie className="w-5 h-5" />

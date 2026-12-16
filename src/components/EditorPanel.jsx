@@ -4,6 +4,7 @@ import {
   ArrowUp,
   BookmarkPlus,
   Building2,
+  CheckCircle2,
   ChevronDown,
   Copy,
   ImagePlus,
@@ -17,6 +18,7 @@ import {
   Users,
   X,
 } from 'lucide-react'
+import { calculateQuoteTotals, formatMoney } from '../utils/calculations'
 import {
   CURRENCIES,
   FONT_OPTIONS,
@@ -28,32 +30,47 @@ import {
 import LogoUploader from './LogoUploader'
 import SignaturePad from './SignaturePad'
 
-function AccordionSection({ id, title, subtitle, icon: Icon, isOpen, onToggle, badge, children }) {
+function AccordionSection({
+  domId,
+  id,
+  title,
+  subtitle,
+  icon: Icon,
+  isOpen,
+  onToggle,
+  badge,
+  children,
+}) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white overflow-hidden shadow-xs">
+    <div
+      id={domId}
+      className="scroll-mt-32 rounded-xl border border-slate-200/90 bg-white overflow-hidden shadow-sm transition-shadow hover:shadow-md/40"
+    >
       <button
         type="button"
         onClick={() => onToggle(id)}
-        className="w-full px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-slate-50/80 transition"
+        className="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 transition-colors"
       >
-        <div className="flex items-center gap-2.5 min-w-0">
+        <div className="flex items-center gap-3 min-w-0">
           <div
-            className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition ${
-              isOpen ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'
+            className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+              isOpen ? 'bg-blue-50 text-blue-600' : 'bg-slate-100 text-slate-600'
             }`}
           >
             <Icon className="w-4 h-4" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wide">{title}</h3>
+              <h2 className="font-heading text-sm font-bold text-slate-900 tracking-tight">
+                {title}
+              </h2>
               {badge && (
-                <span className="px-1.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-bold tabular-nums">
                   {badge}
                 </span>
               )}
             </div>
-            {subtitle && <p className="text-[11px] text-slate-500 truncate">{subtitle}</p>}
+            {subtitle && <p className="text-xs text-slate-500 truncate mt-0.5">{subtitle}</p>}
           </div>
         </div>
         <ChevronDown
@@ -63,7 +80,9 @@ function AccordionSection({ id, title, subtitle, icon: Icon, isOpen, onToggle, b
         />
       </button>
 
-      {isOpen && <div className="px-4 pb-4 pt-2 border-t border-slate-100 space-y-3.5">{children}</div>}
+      {isOpen && (
+        <div className="px-4 sm:px-5 pb-5 pt-3 border-t border-slate-100 space-y-4">{children}</div>
+      )}
     </div>
   )
 }
@@ -86,7 +105,7 @@ function ToggleSwitch({ checked, onChange, label, hint }) {
       >
         <span
           className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition mt-0.5 ${
-            checked ? 'translate-x-4.5 ml-0.5' : 'translate-x-0.5'
+            checked ? 'translate-x-4 ml-0.5' : 'translate-x-0.5'
           }`}
         />
       </button>
@@ -116,14 +135,61 @@ export default function EditorPanel({
   const [selectedServiceId, setSelectedServiceId] = useState('')
   const [savedNotice, setSavedNotice] = useState('')
 
+  const totals = calculateQuoteTotals(quote)
+  const currency = profile?.design?.currency || 'USD'
+  const showDecimals = profile?.design?.showDecimals !== false
+  const fmt = (val) => formatMoney(val, currency, showDecimals)
+
   const toggleSection = (id) => {
     setOpenSections((prev) => ({ ...prev, [id]: !prev[id] }))
+  }
+
+  const jumpToSection = (id) => {
+    setOpenSections((prev) => ({ ...prev, [id]: true }))
+    requestAnimationFrame(() => {
+      const el = document.getElementById(`sec-${id}`)
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
   }
 
   const flashNotice = (msg) => {
     setSavedNotice(msg)
     setTimeout(() => setSavedNotice(''), 2500)
   }
+
+  // Indicadores de completitud para la barra de salto rápido
+  const quickNavItems = [
+    {
+      id: 'design',
+      label: 'Marca',
+      done: Boolean(profile.design.logoDataUrl || profile.design.primaryColor),
+      active: openSections.design,
+    },
+    {
+      id: 'business',
+      label: 'Emisor',
+      done: Boolean(profile.business.name?.trim()),
+      active: openSections.business,
+    },
+    {
+      id: 'client',
+      label: 'Cliente',
+      done: Boolean(quote.client?.name?.trim()),
+      active: openSections.client,
+    },
+    {
+      id: 'items',
+      label: `Conceptos (${quote.items.length})`,
+      done: quote.items.some((i) => i.description?.trim() && Number(i.unitPrice) > 0),
+      active: openSections.items,
+    },
+    {
+      id: 'taxes',
+      label: 'Ajustes',
+      done: false,
+      active: openSections.taxes,
+    },
+  ]
 
   // Gestión de ítems
   const updateItem = (itemId, patch) => {
@@ -225,12 +291,42 @@ export default function EditorPanel({
 
   const inputCls =
     'w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 focus:outline-none transition'
-  const labelCls = 'block text-[11px] font-semibold text-slate-600 mb-1'
+  const labelCls = 'block text-[11px] font-semibold text-slate-700 mb-1'
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3.5">
+      {/* Barra rápida de navegación por secciones (Stitch Quick-Jump Pills) */}
+      <nav
+        aria-label="Navegación rápida de secciones"
+        className="sticky top-[57px] lg:top-0 z-20 -mx-1 px-1 py-2 bg-[#f6f6f8]/95 backdrop-blur-sm border-b border-slate-200/70 flex items-center gap-1.5 overflow-x-auto no-scrollbar"
+      >
+        {quickNavItems.map((nav) => (
+          <button
+            key={nav.id}
+            type="button"
+            onClick={() => jumpToSection(nav.id)}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs transition-all shrink-0 border ${
+              nav.active
+                ? 'bg-white border-blue-200 text-slate-900 font-semibold shadow-xs'
+                : 'bg-white/80 border-slate-200/80 text-slate-600 font-medium hover:text-slate-900 hover:border-slate-300'
+            }`}
+          >
+            {nav.done ? (
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+            ) : (
+              <span
+                className={`w-2 h-2 rounded-full shrink-0 ${
+                  nav.active ? 'bg-blue-600' : 'bg-slate-300'
+                }`}
+              />
+            )}
+            <span>{nav.label}</span>
+          </button>
+        ))}
+      </nav>
+
       {savedNotice && (
-        <div className="sticky top-2 z-20 rounded-xl bg-emerald-600 text-white px-3.5 py-2 text-xs font-semibold shadow-lg flex items-center gap-2">
+        <div className="sticky top-12 z-20 rounded-xl bg-emerald-600 text-white px-3.5 py-2 text-xs font-semibold shadow-lg flex items-center gap-2">
           <Sparkles className="w-4 h-4 shrink-0" />
           {savedNotice}
         </div>
@@ -238,9 +334,10 @@ export default function EditorPanel({
 
       {/* 1. DISEÑO Y MARCA */}
       <AccordionSection
+        domId="sec-design"
         id="design"
-        title="Diseño, Plantilla y Marca"
-        subtitle="Logo, colores automáticos, plantilla, moneda y firma"
+        title="Diseño y Marca"
+        subtitle="Logotipo, colores automáticos, plantilla, moneda y firma"
         icon={Palette}
         isOpen={openSections.design}
         onToggle={toggleSection}
@@ -340,6 +437,7 @@ export default function EditorPanel({
 
       {/* 2. MI NEGOCIO */}
       <AccordionSection
+        domId="sec-business"
         id="business"
         title="Mi Negocio (Emisor)"
         subtitle={profile.business.name || 'Auto-guardado localmente'}
@@ -347,7 +445,7 @@ export default function EditorPanel({
         isOpen={openSections.business}
         onToggle={toggleSection}
       >
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="sm:col-span-2">
             <label className={labelCls}>Nombre comercial o profesional</label>
             <input
@@ -377,7 +475,7 @@ export default function EditorPanel({
               value={profile.business.taxId}
               onChange={(e) => onUpdateBusiness({ taxId: e.target.value })}
               placeholder="Ej. 0614-290392-104-8"
-              className={inputCls}
+              className={`${inputCls} font-mono-num`}
             />
           </div>
 
@@ -429,14 +527,15 @@ export default function EditorPanel({
 
       {/* 3. CLIENTE Y METADATOS */}
       <AccordionSection
+        domId="sec-client"
         id="client"
         title="Cliente y Metadatos"
-        subtitle={`${quote.folio} · ${quote.client?.name || 'Sin cliente'}`}
+        subtitle={`${quote.folio} · ${quote.client?.name || 'Datos del destinatario y vigencia'}`}
         icon={Users}
         isOpen={openSections.client}
         onToggle={toggleSection}
       >
-        <div className="grid grid-cols-12 gap-2.5">
+        <div className="grid grid-cols-12 gap-3">
           <div className="col-span-12">
             <label className={labelCls}>Título del proyecto o asunto</label>
             <input
@@ -449,13 +548,13 @@ export default function EditorPanel({
           </div>
 
           <div className="col-span-5">
-            <label className={labelCls}>Folio</label>
+            <label className={labelCls}>Folio / Número</label>
             <div className="flex gap-1">
               <input
                 type="text"
                 value={quote.folio}
                 onChange={(e) => onUpdateQuote({ folio: e.target.value })}
-                className={`${inputCls} font-mono font-semibold`}
+                className={`${inputCls} font-mono-num font-semibold`}
               />
               <button
                 type="button"
@@ -469,7 +568,7 @@ export default function EditorPanel({
           </div>
 
           <div className="col-span-4">
-            <label className={labelCls}>Fecha</label>
+            <label className={labelCls}>Fecha emisión</label>
             <input
               type="date"
               value={quote.date}
@@ -485,7 +584,7 @@ export default function EditorPanel({
               min="0"
               value={quote.validityDays}
               onChange={(e) => onUpdateQuote({ validityDays: Number(e.target.value) || 0 })}
-              className={inputCls}
+              className={`${inputCls} font-mono-num`}
             />
           </div>
         </div>
@@ -523,7 +622,7 @@ export default function EditorPanel({
           </div>
         )}
 
-        <div className="pt-1 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div className="pt-2 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className={labelCls}>Cliente o empresa</label>
             <input
@@ -559,7 +658,7 @@ export default function EditorPanel({
                 onUpdateQuote({ client: { ...quote.client, taxId: e.target.value } })
               }
               placeholder="NIT / RFC / RUC"
-              className={inputCls}
+              className={`${inputCls} font-mono-num`}
             />
           </div>
 
@@ -610,7 +709,7 @@ export default function EditorPanel({
             onSaveClientToDirectory(quote.client)
             flashNotice(`Cliente "${quote.client.name}" guardado en tu directorio local.`)
           }}
-          className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-blue-600 hover:text-blue-700"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700"
         >
           <UserCheck className="w-3.5 h-3.5" />
           Guardar este cliente para futuras cotizaciones
@@ -619,18 +718,19 @@ export default function EditorPanel({
 
       {/* 4. CONCEPTOS DINÁMICOS */}
       <AccordionSection
+        domId="sec-items"
         id="items"
         title="Conceptos y Partidas"
-        subtitle="Productos, servicios, fotos, descuentos y extras opcionales"
+        subtitle="Servicios, cantidades, precios unitarios y extras opcionales"
         icon={ListChecks}
         badge={`${quote.items.length}`}
         isOpen={openSections.items}
         onToggle={toggleSection}
       >
         {/* Columna de unidad renombrable + Insertar desde Mis Servicios Frecuentes */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl bg-slate-50/90 border border-slate-200/80">
           <div>
-            <label className={labelCls}>Título columna de unidad</label>
+            <label className={labelCls}>Columna de unidad (renombrable)</label>
             <input
               type="text"
               value={quote.unitColumnLabel || 'Unidad'}
@@ -644,7 +744,7 @@ export default function EditorPanel({
                   key={u}
                   type="button"
                   onClick={() => onUpdateQuote({ unitColumnLabel: u })}
-                  className="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-[10px] text-slate-600 hover:border-blue-400 hover:text-blue-700"
+                  className="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-medium text-slate-600 hover:border-blue-400 hover:text-blue-700 transition"
                 >
                   {u}
                 </button>
@@ -679,69 +779,87 @@ export default function EditorPanel({
           </div>
         </div>
 
-        {/* Lista de ítems */}
+        {/* Lista de ítems con importe en vivo por fila */}
         <div className="space-y-3">
-          {quote.items.map((item, idx) => (
+          {totals.computedItems.map((item, idx) => (
             <div
               key={item.id}
-              className={`p-3 rounded-xl border space-y-2.5 transition ${
+              className={`p-3 rounded-xl border space-y-2.5 transition-colors ${
                 item.isOptional
-                  ? 'border-amber-300 bg-amber-50/40'
-                  : 'border-slate-200 bg-white'
+                  ? 'border-amber-200 bg-amber-50/60'
+                  : 'border-slate-200/80 bg-slate-50/60 hover:bg-white'
               }`}
             >
-              {/* Barra superior del concepto */}
+              {/* Barra superior del concepto con subtotal tabular en vivo */}
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold text-slate-500">
-                  #{idx + 1} {item.isOptional ? '· OPCIONAL / EXTRA' : ''}
-                </span>
-                <div className="flex items-center gap-1">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (!item.description.trim()) return
-                      onSaveServiceToCatalog(item)
-                      flashNotice(`"${item.description}" guardado en Mis Servicios Frecuentes.`)
-                    }}
-                    title="Guardar en Mis Servicios Frecuentes"
-                    className="p-1 rounded text-slate-400 hover:text-blue-600 hover:bg-blue-50"
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="text-[11px] font-mono-num font-bold text-slate-500">
+                    #{idx + 1}
+                  </span>
+                  {item.isOptional && (
+                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                      Opcional · Excluido del total
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <span
+                    className={`font-mono-num text-xs font-bold mr-1 ${
+                      item.isOptional ? 'text-amber-800' : 'text-slate-900'
+                    }`}
                   >
-                    <BookmarkPlus className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => moveItem(idx, -1)}
-                    disabled={idx === 0}
-                    title="Subir"
-                    className="p-1 rounded text-slate-400 hover:text-slate-700 disabled:opacity-30"
-                  >
-                    <ArrowUp className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => moveItem(idx, 1)}
-                    disabled={idx === quote.items.length - 1}
-                    title="Bajar"
-                    className="p-1 rounded text-slate-400 hover:text-slate-700 disabled:opacity-30"
-                  >
-                    <ArrowDown className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => duplicateItem(item)}
-                    title="Duplicar concepto"
-                    className="p-1 rounded text-slate-400 hover:text-blue-600 hover:bg-blue-50"
-                  >
-                    <Copy className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => removeItem(item.id)}
-                    title="Eliminar concepto"
-                    className="p-1 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
+                    {fmt(item.lineTotal)}
+                  </span>
+
+                  <div className="flex items-center gap-0.5 border-l border-slate-200 pl-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!item.description.trim()) return
+                        onSaveServiceToCatalog(item)
+                        flashNotice(`"${item.description}" guardado en Mis Servicios Frecuentes.`)
+                      }}
+                      title="Guardar en Mis Servicios Frecuentes"
+                      className="p-1 rounded text-slate-400 hover:text-blue-600 hover:bg-blue-50"
+                    >
+                      <BookmarkPlus className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => moveItem(idx, -1)}
+                      disabled={idx === 0}
+                      title="Subir"
+                      className="p-1 rounded text-slate-400 hover:text-slate-700 disabled:opacity-30"
+                    >
+                      <ArrowUp className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => moveItem(idx, 1)}
+                      disabled={idx === quote.items.length - 1}
+                      title="Bajar"
+                      className="p-1 rounded text-slate-400 hover:text-slate-700 disabled:opacity-30"
+                    >
+                      <ArrowDown className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => duplicateItem(item)}
+                      title="Duplicar concepto"
+                      className="p-1 rounded text-slate-400 hover:text-blue-600 hover:bg-blue-50"
+                    >
+                      <Copy className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => removeItem(item.id)}
+                      title="Eliminar concepto"
+                      className="p-1 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -749,12 +867,8 @@ export default function EditorPanel({
               <div className="flex items-start gap-2">
                 <div className="shrink-0">
                   {item.thumbnail ? (
-                    <div className="relative w-12 h-12 rounded-lg overflow-hidden border border-slate-200 group">
-                      <img
-                        src={item.thumbnail}
-                        alt=""
-                        className="w-full h-full object-cover"
-                      />
+                    <div className="relative w-12 h-12 rounded-lg overflow-hidden border border-slate-200 group bg-white">
+                      <img src={item.thumbnail} alt="" className="w-full h-full object-cover" />
                       <button
                         type="button"
                         onClick={() => updateItem(item.id, { thumbnail: '' })}
@@ -767,7 +881,7 @@ export default function EditorPanel({
                   ) : (
                     <label
                       title="Agregar foto miniatura opcional"
-                      className="w-12 h-12 rounded-lg border border-dashed border-slate-300 bg-slate-50 hover:border-blue-400 hover:text-blue-600 text-slate-400 flex flex-col items-center justify-center cursor-pointer transition"
+                      className="w-12 h-12 rounded-lg border border-dashed border-slate-300 bg-white hover:border-blue-400 hover:text-blue-600 text-slate-400 flex flex-col items-center justify-center cursor-pointer transition"
                     >
                       <ImagePlus className="w-4 h-4" />
                       <span className="text-[9px] mt-0.5">Foto</span>
@@ -802,10 +916,10 @@ export default function EditorPanel({
                 </div>
               </div>
 
-              {/* Campos numéricos */}
+              {/* Campos numéricos con tabular-nums */}
               <div className="grid grid-cols-12 gap-2">
                 <div className="col-span-3">
-                  <label className="block text-[10px] font-medium text-slate-500 mb-0.5">
+                  <label className="block text-[10px] font-semibold uppercase tracking-wide text-slate-500 mb-0.5">
                     {quote.unitColumnLabel || 'Unidad'}
                   </label>
                   <input
@@ -816,7 +930,7 @@ export default function EditorPanel({
                   />
                 </div>
                 <div className="col-span-2">
-                  <label className="block text-[10px] font-medium text-slate-500 mb-0.5">
+                  <label className="block text-[10px] font-semibold uppercase tracking-wide text-slate-500 mb-0.5">
                     Cant.
                   </label>
                   <input
@@ -827,11 +941,11 @@ export default function EditorPanel({
                     onChange={(e) =>
                       updateItem(item.id, { quantity: parseFloat(e.target.value) || 0 })
                     }
-                    className={inputCls}
+                    className={`${inputCls} font-mono-num text-center`}
                   />
                 </div>
                 <div className={quote.taxMode === 'item' ? 'col-span-3' : 'col-span-4'}>
-                  <label className="block text-[10px] font-medium text-slate-500 mb-0.5">
+                  <label className="block text-[10px] font-semibold uppercase tracking-wide text-slate-500 mb-0.5">
                     Precio Unit.
                   </label>
                   <input
@@ -842,11 +956,11 @@ export default function EditorPanel({
                     onChange={(e) =>
                       updateItem(item.id, { unitPrice: parseFloat(e.target.value) || 0 })
                     }
-                    className={inputCls}
+                    className={`${inputCls} font-mono-num text-right`}
                   />
                 </div>
                 <div className={quote.taxMode === 'item' ? 'col-span-2' : 'col-span-3'}>
-                  <label className="block text-[10px] font-medium text-slate-500 mb-0.5">
+                  <label className="block text-[10px] font-semibold uppercase tracking-wide text-slate-500 mb-0.5">
                     Desc. %
                   </label>
                   <input
@@ -858,12 +972,12 @@ export default function EditorPanel({
                     onChange={(e) =>
                       updateItem(item.id, { discountPercent: parseFloat(e.target.value) || 0 })
                     }
-                    className={inputCls}
+                    className={`${inputCls} font-mono-num text-right`}
                   />
                 </div>
                 {quote.taxMode === 'item' && (
                   <div className="col-span-2">
-                    <label className="block text-[10px] font-medium text-slate-500 mb-0.5">
+                    <label className="block text-[10px] font-semibold uppercase tracking-wide text-slate-500 mb-0.5">
                       Imp. %
                     </label>
                     <input
@@ -875,7 +989,7 @@ export default function EditorPanel({
                       onChange={(e) =>
                         updateItem(item.id, { taxRate: parseFloat(e.target.value) || 0 })
                       }
-                      className={inputCls}
+                      className={`${inputCls} font-mono-num text-right`}
                     />
                   </div>
                 )}
@@ -900,18 +1014,19 @@ export default function EditorPanel({
         <button
           type="button"
           onClick={addNewItem}
-          className="w-full py-2.5 rounded-xl border-2 border-dashed border-blue-300 bg-blue-50/50 hover:bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center gap-1.5 transition"
+          className="w-full py-2.5 rounded-xl border-2 border-dashed border-slate-200 hover:border-blue-500/60 hover:bg-blue-50/40 text-blue-600 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
         >
           <Plus className="w-4 h-4" />
-          Agregar nuevo concepto
+          Agregar concepto
         </button>
       </AccordionSection>
 
       {/* 5. IMPUESTOS Y TOGGLES */}
       <AccordionSection
+        domId="sec-taxes"
         id="taxes"
-        title="Impuestos, Descuentos y Secciones"
-        subtitle="Activa o desactiva bloques para limpiar el documento"
+        title="Impuestos y Secciones"
+        subtitle="Impuestos, descuentos, envío, condiciones y firma"
         icon={SlidersHorizontal}
         isOpen={openSections.taxes}
         onToggle={toggleSection}
@@ -931,7 +1046,7 @@ export default function EditorPanel({
                 onClick={() => onUpdateQuote({ taxMode: m.id })}
                 className={`py-2 px-2 rounded-lg text-[11px] font-semibold border transition ${
                   quote.taxMode === m.id
-                    ? 'border-blue-600 bg-blue-600 text-white'
+                    ? 'border-blue-600 bg-blue-600 text-white shadow-xs'
                     : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                 }`}
               >
@@ -963,7 +1078,7 @@ export default function EditorPanel({
                   onChange={(e) =>
                     onUpdateQuote({ globalTaxRate: parseFloat(e.target.value) || 0 })
                   }
-                  className={inputCls}
+                  className={`${inputCls} font-mono-num`}
                 />
               </div>
             </div>
@@ -972,7 +1087,6 @@ export default function EditorPanel({
 
         {/* Toggles de secciones opcionales */}
         <div className="divide-y divide-slate-100 border-t border-slate-100 pt-2">
-          {/* Descuento global */}
           <div className="py-1.5">
             <ToggleSwitch
               checked={Boolean(quote.toggles?.showGlobalDiscount)}
@@ -998,13 +1112,12 @@ export default function EditorPanel({
                   onChange={(e) =>
                     onUpdateQuote({ globalDiscountValue: parseFloat(e.target.value) || 0 })
                   }
-                  className={inputCls}
+                  className={`${inputCls} font-mono-num`}
                 />
               </div>
             )}
           </div>
 
-          {/* Envío */}
           <div className="py-1.5">
             <ToggleSwitch
               checked={Boolean(quote.toggles?.showShipping)}
@@ -1021,12 +1134,11 @@ export default function EditorPanel({
                   onUpdateQuote({ shippingAmount: parseFloat(e.target.value) || 0 })
                 }
                 placeholder="Monto de envío"
-                className={`${inputCls} mt-2`}
+                className={`${inputCls} font-mono-num mt-2`}
               />
             )}
           </div>
 
-          {/* Condiciones de pago */}
           <div className="py-1.5">
             <ToggleSwitch
               checked={Boolean(quote.toggles?.showPaymentTerms)}
@@ -1043,7 +1155,6 @@ export default function EditorPanel({
             )}
           </div>
 
-          {/* Tiempo de entrega */}
           <div className="py-1.5">
             <ToggleSwitch
               checked={Boolean(quote.toggles?.showDeliveryTime)}
@@ -1060,7 +1171,6 @@ export default function EditorPanel({
             )}
           </div>
 
-          {/* Datos bancarios */}
           <div className="py-1.5">
             <ToggleSwitch
               checked={Boolean(quote.toggles?.showBankInfo)}
@@ -1077,7 +1187,6 @@ export default function EditorPanel({
             )}
           </div>
 
-          {/* Notas */}
           <div className="py-1.5">
             <ToggleSwitch
               checked={Boolean(quote.toggles?.showNotes)}
@@ -1094,7 +1203,6 @@ export default function EditorPanel({
             )}
           </div>
 
-          {/* Firma */}
           <div className="py-1.5">
             <ToggleSwitch
               checked={Boolean(quote.toggles?.showSignature)}

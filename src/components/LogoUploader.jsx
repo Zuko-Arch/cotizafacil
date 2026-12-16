@@ -213,7 +213,7 @@ export default function LogoUploader({ design, onUpdateDesign }) {
           <span className="block text-[11px] font-medium text-slate-500 mb-1.5">
             Paletas profesionales rápidas
           </span>
-          <div className="grid grid-cols-3 gap-1.5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
             {COLOR_PALETTES.map((palette) => {
               const active =
                 design.primaryColor?.toUpperCase() === palette.primary.toUpperCase() &&
