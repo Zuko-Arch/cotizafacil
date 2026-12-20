@@ -126,7 +126,9 @@ export default function HistoryModal({
         {/* Cabecera */}
         <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
           <div>
-            <h2 className="text-lg font-bold text-slate-900">Centro Local de CotizaFácil</h2>
+            <h2 className="font-heading text-lg font-bold text-[#27272A]">
+              Centro Local · BZart Cotiza
+            </h2>
             <p className="text-xs text-slate-500">
               Historial ilimitado en IndexedDB, catálogo de servicios frecuentes y respaldo portátil.
             </p>
@@ -156,8 +158,8 @@ export default function HistoryModal({
                 onClick={() => setActiveTab(tab.id)}
                 className={`inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold border-b-2 transition ${
                   active
-                    ? 'border-blue-600 text-blue-700 bg-white rounded-t-lg'
-                    : 'border-transparent text-slate-500 hover:text-slate-800'
+                    ? 'border-[#73020C] text-[#73020C] bg-white rounded-t-lg'
+                    : 'border-transparent text-[#5E6064] hover:text-[#27272A]'
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -221,7 +223,7 @@ export default function HistoryModal({
                       >
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-xs font-mono font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">
+                            <span className="text-xs font-mono font-bold text-[#73020C] bg-[#73020C]/10 px-2 py-0.5 rounded">
                               {q.folio}
                             </span>
                             <span className="text-[11px] font-semibold uppercase text-slate-500">
@@ -258,7 +260,7 @@ export default function HistoryModal({
                               onLoadQuote(q)
                               onClose()
                             }}
-                            className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition"
+                            className="px-3 py-1.5 rounded-lg bg-[#73020C] hover:bg-[#5A0209] text-white text-xs font-semibold transition"
                           >
                             Abrir
                           </button>
@@ -338,7 +340,7 @@ export default function HistoryModal({
                   />
                   <button
                     type="submit"
-                    className="sm:col-span-2 inline-flex items-center justify-center gap-1 px-3 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold"
+                    className="sm:col-span-2 inline-flex items-center justify-center gap-1 px-3 py-2 rounded-lg bg-[#73020C] hover:bg-[#5A0209] text-white text-xs font-semibold"
                   >
                     <Plus className="w-3.5 h-3.5" /> Añadir
                   </button>
@@ -385,8 +387,8 @@ export default function HistoryModal({
           {/* TAB 3: RESPALDO PORTÁTIL JSON */}
           {activeTab === 'backup' && (
             <div className="space-y-4">
-              <div className="rounded-xl bg-blue-50 border border-blue-200 p-4 text-xs text-blue-900 leading-relaxed">
-                <strong>Tu información te pertenece 100%.</strong> Como CotizaFácil guarda todo de
+              <div className="rounded-xl bg-[#103B58]/5 border border-[#103B58]/20 p-4 text-xs text-[#103B58] leading-relaxed">
+                <strong>Tu información te pertenece 100%.</strong> Como BZart Web guarda todo de
                 forma local en tu navegador sin servidores externos, puedes exportar un archivo{' '}
                 <code className="font-mono font-semibold">.json</code> para crear una copia de
                 seguridad o migrar tu negocio, logotipo, catálogo e historial a otro dispositivo.
@@ -402,7 +404,7 @@ export default function HistoryModal({
                   <button
                     type="button"
                     onClick={handleExportJson}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#73020C] hover:bg-[#5A0209] text-white text-xs font-semibold transition"
                   >
                     <Download className="w-4 h-4" />
                     Descargar respaldo (.json)

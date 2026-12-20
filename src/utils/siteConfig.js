@@ -1,13 +1,25 @@
 /**
- * Configuración central del sitio y monetización (Google AdSense).
+ * Configuración central del sitio, identidad BZart Web y monetización (Google AdSense).
  * Edita únicamente este archivo cuando compres tu dominio y te aprueben AdSense.
  */
 export const SITE_CONFIG = {
-  appName: 'CotizaFácil',
-  tagline: 'Generador gratuito e ilimitado de cotizaciones profesionales',
+  brandName: 'BZart Web',
+  brandSlogan: 'Tu visión, nuestro arte digital',
+  toolName: 'Cotiza',
+  appName: 'BZart Web — Cotiza',
+  tagline: 'Herramienta gratuita de cotizaciones para emprendedores',
   domain: 'https://tu-dominio.com',
   contactEmail: 'hola@tu-dominio.com',
   lastLegalUpdate: 'Diciembre 2026',
+
+  brandColors: {
+    charcoal: '#27272A',
+    wine: '#73020C',
+    navy: '#103B58',
+    steel: '#5E6064',
+    rosewood: '#603535',
+    gold: '#F7B718',
+  },
 
   adsense: {
     // Cambia `enabled` a `true` y coloca tu ID real (ca-pub-XXXXXXXXXXXXXXXX) cuando AdSense apruebe tu sitio

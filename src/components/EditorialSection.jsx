@@ -17,7 +17,7 @@ const STEPS = [
   {
     number: '01',
     title: 'Sube tu logotipo y personaliza tu marca',
-    text: 'Arrastra tu logo en PNG, JPG, WEBP o SVG. CotizaFácil analiza los píxeles en tu navegador, detecta tu color primario y secundario, y ajusta el contraste del texto automáticamente para una legibilidad perfecta.',
+    text: 'Arrastra tu logo en PNG, JPG, WEBP o SVG. Nuestra herramienta analiza los píxeles en tu navegador, detecta tu color primario y secundario, y ajusta el contraste del texto automáticamente para una legibilidad perfecta.',
   },
   {
     number: '02',
@@ -38,7 +38,7 @@ const STEPS = [
 
 const FAQS = [
   {
-    q: '¿CotizaFácil es realmente gratis e ilimitado?',
+    q: '¿BZart Web — Cotiza es realmente gratis e ilimitado?',
     a: 'Sí. Puedes generar y descargar todas las cotizaciones, presupuestos, facturas proforma y recibos que necesites sin marcas de agua, sin límites mensuales y sin crear una cuenta. El proyecto se financia con espacios publicitarios discretos fuera del área de edición y nunca aparecen en tus documentos.',
   },
   {
@@ -72,13 +72,13 @@ export default function EditorialSection() {
         {/* Guía paso a paso */}
         <div>
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wide">
-              <Sparkles className="w-3.5 h-3.5" /> Guía práctica para emprendedores y freelancers
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#73020C]/10 text-[#73020C] text-xs font-bold uppercase tracking-wide">
+              <Sparkles className="w-3.5 h-3.5" /> Guía práctica para emprendedores · BZart Web
             </span>
-            <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            <h2 className="font-heading mt-3 text-2xl sm:text-3xl font-extrabold text-[#27272A] tracking-tight">
               Cómo crear una cotización profesional paso a paso
             </h2>
-            <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="mt-2.5 text-sm sm:text-base text-[#5E6064] leading-relaxed">
               Una cotización clara, ordenada y alineada con tu identidad visual transmite confianza
               inmediata y acelera la aprobación del cliente. Sigue estos cuatro pasos para preparar
               propuestas comerciales que cierran más ventas:
@@ -89,23 +89,23 @@ export default function EditorialSection() {
             {STEPS.map((step) => (
               <article
                 key={step.number}
-                className="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white hover:shadow-md transition"
+                className="p-5 rounded-2xl border border-zinc-200 bg-zinc-50/60 hover:bg-white hover:shadow-md transition"
               >
-                <span className="inline-block text-xs font-mono font-extrabold text-blue-600 bg-blue-100/80 px-2.5 py-1 rounded-lg">
+                <span className="inline-block text-xs font-mono font-extrabold text-[#73020C] bg-[#73020C]/10 px-2.5 py-1 rounded-lg">
                   PASO {step.number}
                 </span>
-                <h3 className="mt-3 text-base font-bold text-slate-900">{step.title}</h3>
-                <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">{step.text}</p>
+                <h3 className="font-heading mt-3 text-base font-bold text-[#27272A]">{step.title}</h3>
+                <p className="mt-1.5 text-sm text-[#5E6064] leading-relaxed">{step.text}</p>
               </article>
             ))}
           </div>
 
           {/* Checklist de elementos clave */}
-          <div className="mt-8 p-6 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white">
-            <h3 className="text-lg font-bold">
+          <div className="mt-8 p-6 rounded-2xl bg-gradient-to-br from-[#27272A] via-[#27272A] to-[#73020C] text-white border border-zinc-800">
+            <h3 className="font-heading text-lg font-bold">
               ¿Qué elementos no pueden faltar en una cotización efectiva?
             </h3>
-            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs sm:text-sm text-slate-200">
+            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs sm:text-sm text-zinc-200">
               {[
                 'Folio único y fecha de vigencia (evita disputas por cambios de precio).',
                 'Desglose transparente por unidad, cantidad, precio y descuento.',
@@ -115,7 +115,7 @@ export default function EditorialSection() {
                 'Bloque de firma digital y espacio de aceptación formal del cliente.',
               ].map((tip, i) => (
                 <div key={i} className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#F7B718] shrink-0 mt-0.5" />
                   <span>{tip}</span>
                 </div>
               ))}
@@ -177,11 +177,11 @@ export default function EditorialSection() {
                   key={card.title}
                   className="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-600/10 text-blue-700 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-lg bg-[#103B58]/10 text-[#103B58] flex items-center justify-center">
                     <Icon className="w-4 h-4" />
                   </div>
-                  <h3 className="text-xs font-bold text-slate-900">{card.title}</h3>
-                  <p className="text-[11px] text-slate-600 leading-relaxed">{card.desc}</p>
+                  <h3 className="font-heading text-xs font-bold text-[#27272A]">{card.title}</h3>
+                  <p className="text-[11px] text-[#5E6064] leading-relaxed">{card.desc}</p>
                 </div>
               )
             })}
@@ -191,11 +191,11 @@ export default function EditorialSection() {
         {/* Preguntas Frecuentes (Acordeón) */}
         <div>
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#73020C]">
               <FileText className="w-3.5 h-3.5" /> Preguntas Frecuentes
             </span>
-            <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              Dudas comunes sobre CotizaFácil
+            <h2 className="font-heading mt-2 text-2xl sm:text-3xl font-extrabold text-[#27272A] tracking-tight">
+              Dudas comunes sobre BZart Web — Cotiza
             </h2>
           </div>
 
@@ -205,17 +205,17 @@ export default function EditorialSection() {
               return (
                 <div
                   key={idx}
-                  className="rounded-xl border border-slate-200 bg-white overflow-hidden"
+                  className="rounded-xl border border-zinc-200 bg-white overflow-hidden"
                 >
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                    className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-slate-50 transition"
+                    className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-zinc-50 transition"
                   >
-                    <span className="text-sm font-bold text-slate-900">{faq.q}</span>
+                    <span className="text-sm font-bold text-[#27272A]">{faq.q}</span>
                     <ChevronDown
-                      className={`w-4 h-4 text-slate-400 shrink-0 transition-transform ${
-                        isOpen ? 'rotate-180 text-blue-600' : ''
+                      className={`w-4 h-4 text-zinc-400 shrink-0 transition-transform ${
+                        isOpen ? 'rotate-180 text-[#73020C]' : ''
                       }`}
                     />
                   </button>

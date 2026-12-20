@@ -47,7 +47,7 @@ export default function AdSlot({ slotId, format = 'horizontal', className = '' }
       className={`print:hidden no-print w-full flex flex-col items-center justify-center ${className}`}
     >
       <div
-        className="w-full max-w-4xl rounded-xl border border-slate-200/90 bg-slate-100/70 px-4 py-2.5 flex flex-col items-center justify-center text-center"
+        className="w-full max-w-4xl rounded-xl border border-zinc-200/90 bg-zinc-100/80 px-4 py-2.5 flex flex-col items-center justify-center text-center"
         style={{ minHeight: cfg.minHeight }}
       >
         <span className="text-[10px] font-medium uppercase tracking-widest text-slate-400 mb-1">

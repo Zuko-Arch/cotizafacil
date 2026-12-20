@@ -56,12 +56,12 @@ export const PAPER_SIZES = {
 }
 
 export const COLOR_PALETTES = [
-  { id: 'executive-blue', name: 'Azul Ejecutivo', primary: '#1D4ED8', secondary: '#0EA5E9' },
+  { id: 'bzart-official', name: 'BZart Oficial', primary: '#27272A', secondary: '#73020C' },
+  { id: 'bzart-wine', name: 'Vino & Dorado', primary: '#73020C', secondary: '#F7B718' },
+  { id: 'bzart-navy', name: 'Azul Profundo', primary: '#103B58', secondary: '#73020C' },
   { id: 'emerald', name: 'Esmeralda', primary: '#047857', secondary: '#10B981' },
-  { id: 'burgundy', name: 'Borgoña Clásico', primary: '#9F1239', secondary: '#E11D48' },
   { id: 'indigo-tech', name: 'Índigo Tech', primary: '#4338CA', secondary: '#7C3AED' },
-  { id: 'terracotta', name: 'Terracota', primary: '#C2410C', secondary: '#F59E0B' },
-  { id: 'slate-minimal', name: 'Grafito Minimal', primary: '#1E293B', secondary: '#475569' },
+  { id: 'slate-minimal', name: 'Grafito Acero', primary: '#27272A', secondary: '#5E6064' },
 ]
 
 export const CURRENCIES = [
@@ -136,8 +136,8 @@ export const DEFAULT_BRAND_PROFILE = {
     paperSize: 'letter',
     currency: 'USD',
     showDecimals: true,
-    primaryColor: '#1D4ED8',
-    secondaryColor: '#0EA5E9',
+    primaryColor: '#27272A',
+    secondaryColor: '#73020C',
     logoExtractedPrimary: null,
     logoExtractedSecondary: null,
     logoDataUrl: '',

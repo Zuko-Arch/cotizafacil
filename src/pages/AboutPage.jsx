@@ -6,15 +6,14 @@ import { SITE_CONFIG } from '../utils/siteConfig'
 export default function AboutPage() {
   return (
     <LegalLayout
-      title={`Acerca de ${SITE_CONFIG.appName}`}
-      subtitle="Nuestra misión: herramientas profesionales, privadas y 100% gratuitas para emprendedores."
+      title={`Acerca de ${SITE_CONFIG.brandName}`}
+      subtitle={`${SITE_CONFIG.brandSlogan} — Herramientas digitales gratuitas para emprendedores.`}
     >
       <section className="space-y-3">
         <p>
-          <strong>{SITE_CONFIG.appName}</strong> nació con una idea clara: ningún freelancer,
-          técnico independiente o pequeño negocio debería pagar suscripciones costosas ni soportar
-          marcas de agua invasivas solo por enviar una cotización profesional y bien presentada a un
-          cliente.
+          <strong>{SITE_CONFIG.brandName}</strong> es un proyecto nacido con la misión de impulsar
+          a emprendedores, freelancers y pequeños negocios mediante herramientas digitales gratuitas,
+          modernas y profesionales, comenzando por <strong>{SITE_CONFIG.appName}</strong>.
         </p>
         <p>
           Muchas herramientas en línea limitan la cantidad de documentos gratuitos al mes, exigen
@@ -47,13 +46,13 @@ export default function AboutPage() {
           return (
             <div
               key={item.title}
-              className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2"
+              className="p-4 rounded-xl border border-zinc-200 bg-zinc-50 space-y-2"
             >
-              <div className="w-9 h-9 rounded-lg bg-blue-600/10 text-blue-700 flex items-center justify-center">
+              <div className="w-9 h-9 rounded-lg bg-[#73020C]/10 text-[#73020C] flex items-center justify-center">
                 <Icon className="w-5 h-5" />
               </div>
-              <h3 className="text-sm font-bold text-slate-900">{item.title}</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+              <h3 className="font-heading text-sm font-bold text-[#27272A]">{item.title}</h3>
+              <p className="text-xs text-[#5E6064] leading-relaxed">{item.desc}</p>
             </div>
           )
         })}

@@ -71,8 +71,8 @@ export default function LogoUploader({ design, onUpdateDesign }) {
           onClick={() => fileInputRef.current?.click()}
           className={`relative cursor-pointer rounded-xl border-2 border-dashed p-3.5 transition-all flex items-center gap-3.5 ${
             isDragging
-              ? 'border-blue-500 bg-blue-50/70'
-              : 'border-slate-200 hover:border-blue-400 hover:bg-slate-50/70 bg-white'
+              ? 'border-[#73020C] bg-[#73020C]/5'
+              : 'border-zinc-200 hover:border-[#73020C]/50 hover:bg-zinc-50/70 bg-white'
           }`}
         >
           <input
@@ -96,8 +96,8 @@ export default function LogoUploader({ design, onUpdateDesign }) {
                 />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-semibold text-slate-800 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+                <p className="text-xs font-semibold text-[#27272A] flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-[#73020C]" />
                   {extracting ? 'Analizando colores del logo...' : 'Logo guardado localmente'}
                 </p>
                 <p className="text-[11px] text-slate-500 mt-0.5">
@@ -122,7 +122,7 @@ export default function LogoUploader({ design, onUpdateDesign }) {
             </>
           ) : (
             <div className="w-full py-2 flex flex-col items-center justify-center text-center">
-              <div className="w-9 h-9 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mb-1.5">
+              <div className="w-9 h-9 rounded-full bg-[#73020C]/10 text-[#73020C] flex items-center justify-center mb-1.5">
                 <Upload className="w-4 h-4" />
               </div>
               <p className="text-xs font-semibold text-slate-700">
@@ -154,7 +154,7 @@ export default function LogoUploader({ design, onUpdateDesign }) {
                   secondaryColor: design.logoExtractedSecondary || design.secondaryColor,
                 })
               }
-              className="inline-flex items-center gap-1 text-[11px] font-medium text-blue-600 hover:text-blue-700"
+              className="inline-flex items-center gap-1 text-[11px] font-medium text-[#73020C] hover:text-[#5A0209]"
             >
               <RotateCcw className="w-3 h-3" />
               Restaurar colores del logo
@@ -230,8 +230,8 @@ export default function LogoUploader({ design, onUpdateDesign }) {
                   }
                   className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg border text-left transition ${
                     active
-                      ? 'border-blue-600 bg-blue-50/70 ring-1 ring-blue-600/30'
-                      : 'border-slate-200 bg-white hover:border-slate-300'
+                      ? 'border-[#73020C] bg-[#73020C]/5 ring-1 ring-[#73020C]/25'
+                      : 'border-zinc-200 bg-white hover:border-zinc-300'
                   }`}
                 >
                   <span className="flex items-center shrink-0">

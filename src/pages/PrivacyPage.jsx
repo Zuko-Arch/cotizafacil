@@ -51,7 +51,7 @@ export default function PrivacyPage() {
               href="https://www.google.com/settings/ads"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue-600 font-semibold hover:underline"
+              className="text-[#73020C] font-semibold hover:underline"
             >
               Configuración de anuncios de Google
             </a>{' '}
@@ -60,7 +60,7 @@ export default function PrivacyPage() {
               href="https://www.aboutads.info/choices/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue-600 font-semibold hover:underline"
+              className="text-[#73020C] font-semibold hover:underline"
             >
               www.aboutads.info
             </a>
@@ -94,7 +94,7 @@ export default function PrivacyPage() {
           {SITE_CONFIG.appName}, escríbenos a{' '}
           <a
             href={`mailto:${SITE_CONFIG.contactEmail}`}
-            className="text-blue-600 font-semibold hover:underline"
+            className="text-[#73020C] font-semibold hover:underline"
           >
             {SITE_CONFIG.contactEmail}
           </a>

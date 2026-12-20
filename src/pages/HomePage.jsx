@@ -5,7 +5,6 @@ import {
   Download,
   Edit3,
   Eye,
-  FileCheck2,
   FilePlus,
   FileSpreadsheet,
   FileText,
@@ -18,6 +17,7 @@ import {
   ZoomOut,
 } from 'lucide-react'
 import AdSlot from '../components/AdSlot'
+import BzartBrandMark from '../components/BzartBrandMark'
 import DownloadSuccessModal from '../components/DownloadSuccessModal'
 import EditorialSection from '../components/EditorialSection'
 import EditorPanel from '../components/EditorPanel'
@@ -341,32 +341,25 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f6f6f8]">
+    <div className="min-h-screen flex flex-col bg-[#F4F4F5]">
       {/* Toast flotante */}
       {toast && (
-        <div className="fixed top-16 right-4 z-50 rounded-xl bg-slate-900 text-white px-4 py-2.5 text-xs font-semibold shadow-2xl flex items-center gap-2 print:hidden no-print">
-          <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+        <div className="fixed top-16 right-4 z-50 rounded-xl bg-[#27272A] text-white px-4 py-2.5 text-xs font-semibold shadow-2xl border border-[#73020C]/50 flex items-center gap-2 print:hidden no-print">
+          <Check className="w-4 h-4 text-[#F7B718] shrink-0" />
           {toast}
         </div>
       )}
 
-      {/* BARRA SUPERIOR LIMPIA DE 3 ZONAS (Stitch Fintech Studio) */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.05)] print:hidden no-print">
+      {/* BARRA SUPERIOR LIMPIA DE 3 ZONAS (Marca BZart Web) */}
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-zinc-200/90 shadow-[0_1px_3px_rgba(39,39,42,0.06)] print:hidden no-print">
         <div className="max-w-[1680px] mx-auto px-2.5 sm:px-6 py-2.5 flex items-center justify-between gap-2 sm:gap-3">
-          {/* Izquierda: Logo + Indicador de auto-guardado local */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <div className="flex items-center gap-2">
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shadow-sm shadow-blue-600/25">
-                <FileCheck2 className="w-4 h-4" />
-              </div>
-              <span className="font-heading text-sm sm:text-lg font-extrabold text-slate-900 tracking-tight">
-                {SITE_CONFIG.appName}
-              </span>
-            </div>
+          {/* Izquierda: Imagotipo oficial BZart Web + Cotiza + Auto-guardado */}
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <BzartBrandMark variant="light" showToolBadge={true} size="sm" />
 
             <div
               title="Tus datos se guardan automáticamente solo en tu navegador"
-              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold border border-emerald-200/70"
+              className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold border border-emerald-200/70"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               <span>Guardado local</span>
@@ -376,7 +369,7 @@ export default function HomePage() {
           {/* Centro: Selector segmentado de tipo de documento (Escritorio) */}
           <nav
             aria-label="Tipo de documento"
-            className="hidden xl:flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/70"
+            className="hidden xl:flex items-center bg-zinc-100 p-1 rounded-xl border border-zinc-200/80"
           >
             {DOCUMENT_TYPES.map((dt) => {
               const active = quote.documentType === dt.id
@@ -387,8 +380,8 @@ export default function HomePage() {
                   onClick={() => handleChangeDocType(dt.id)}
                   className={`px-3.5 py-1.5 rounded-lg text-xs transition-all duration-150 ${
                     active
-                      ? 'bg-white text-blue-600 font-bold shadow-xs'
-                      : 'text-slate-600 font-medium hover:text-slate-900'
+                      ? 'bg-[#27272A] text-white font-bold shadow-xs'
+                      : 'text-[#5E6064] font-medium hover:text-[#27272A]'
                   }`}
                 >
                   {dt.label}
@@ -402,11 +395,11 @@ export default function HomePage() {
             <button
               type="button"
               onClick={() => setHistoryOpen(true)}
-              className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg text-xs font-semibold text-[#5E6064] hover:text-[#27272A] hover:bg-zinc-100 transition-colors"
             >
-              <History className="w-4 h-4 text-slate-500" />
+              <History className="w-4 h-4 text-[#5E6064]" />
               <span className="hidden md:inline">Historial</span>
-              <span className="px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-mono-num font-bold">
+              <span className="px-1.5 py-0.5 rounded-full bg-zinc-100 text-[#27272A] text-[10px] font-mono-num font-bold">
                 {history.length}
               </span>
             </button>
@@ -415,9 +408,9 @@ export default function HomePage() {
               type="button"
               onClick={handleNewBlankQuote}
               title="Crear nueva cotización en blanco"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#27272A] bg-white border border-zinc-200 hover:bg-zinc-50 transition-colors"
             >
-              <FilePlus className="w-3.5 h-3.5 text-slate-500" />
+              <FilePlus className="w-3.5 h-3.5 text-[#5E6064]" />
               <span>Nueva</span>
             </button>
 
@@ -431,13 +424,13 @@ export default function HomePage() {
               <span className="hidden sm:inline">WhatsApp</span>
             </button>
 
-            {/* Primary Split-Button: Descargar PDF + Menú Word/Excel/Imprimir */}
-            <div ref={splitDropdownRef} className="relative inline-flex rounded-lg shadow-sm shadow-blue-600/20">
+            {/* Primary Split-Button: Descargar PDF (Vino Profundo BZart #73020C) */}
+            <div ref={splitDropdownRef} className="relative inline-flex rounded-lg shadow-sm shadow-[#73020C]/20">
               <button
                 type="button"
                 onClick={handleExportPdf}
                 disabled={Boolean(exporting)}
-                className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-l-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-xs font-bold transition-colors"
+                className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-l-lg bg-[#73020C] hover:bg-[#5A0209] disabled:opacity-60 text-white text-xs font-bold transition-colors"
               >
                 {exporting === 'pdf' ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -452,27 +445,27 @@ export default function HomePage() {
                 aria-label="Más opciones de exportación"
                 aria-expanded={exportMenuOpen}
                 onClick={() => setExportMenuOpen((prev) => !prev)}
-                className="inline-flex items-center px-1.5 sm:px-2 py-1.5 rounded-r-lg bg-blue-600 hover:bg-blue-700 text-white border-l border-blue-500/60 transition-colors"
+                className="inline-flex items-center px-1.5 sm:px-2 py-1.5 rounded-r-lg bg-[#73020C] hover:bg-[#5A0209] text-white border-l border-white/20 transition-colors"
               >
                 <ChevronDown className="w-4 h-4" />
               </button>
 
               {exportMenuOpen && (
-                <div className="absolute right-0 top-full mt-1.5 w-56 rounded-xl bg-white shadow-xl border border-slate-200 py-1.5 z-50">
+                <div className="absolute right-0 top-full mt-1.5 w-56 rounded-xl bg-white shadow-xl border border-zinc-200 py-1.5 z-50">
                   <button
                     type="button"
                     onClick={handleExportDocx}
                     disabled={Boolean(exporting)}
-                    className="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-blue-700 transition-colors text-left"
+                    className="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-[#27272A] hover:bg-zinc-50 hover:text-[#103B58] transition-colors text-left"
                   >
                     {exporting === 'docx' ? (
-                      <Loader2 className="w-4 h-4 animate-spin text-blue-600" />
+                      <Loader2 className="w-4 h-4 animate-spin text-[#103B58]" />
                     ) : (
-                      <FileText className="w-4 h-4 text-blue-600" />
+                      <FileText className="w-4 h-4 text-[#103B58]" />
                     )}
                     <div>
                       <span className="block">Exportar Word (.docx)</span>
-                      <span className="block text-[10px] font-normal text-slate-400">
+                      <span className="block text-[10px] font-normal text-[#5E6064]">
                         Tablas editables y colores de marca
                       </span>
                     </div>
@@ -482,7 +475,7 @@ export default function HomePage() {
                     type="button"
                     onClick={handleExportExcel}
                     disabled={Boolean(exporting)}
-                    className="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-700 transition-colors text-left"
+                    className="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-[#27272A] hover:bg-zinc-50 hover:text-emerald-700 transition-colors text-left"
                   >
                     {exporting === 'xlsx' ? (
                       <Loader2 className="w-4 h-4 animate-spin text-emerald-600" />
@@ -491,20 +484,20 @@ export default function HomePage() {
                     )}
                     <div>
                       <span className="block">Exportar Excel (.xlsx)</span>
-                      <span className="block text-[10px] font-normal text-slate-400">
+                      <span className="block text-[10px] font-normal text-[#5E6064]">
                         Con fórmulas reales =SUM()
                       </span>
                     </div>
                   </button>
 
-                  <div className="my-1 border-t border-slate-100" />
+                  <div className="my-1 border-t border-zinc-100" />
 
                   <button
                     type="button"
                     onClick={handlePrint}
-                    className="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors text-left"
+                    className="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-[#27272A] hover:bg-zinc-50 transition-colors text-left"
                   >
-                    <Printer className="w-4 h-4 text-slate-500" />
+                    <Printer className="w-4 h-4 text-[#5E6064]" />
                     <span>Imprimir / PDF Nativo</span>
                   </button>
                 </div>
@@ -514,7 +507,7 @@ export default function HomePage() {
         </div>
 
         {/* Selector de tipo de documento en pantallas menores a xl */}
-        <div className="xl:hidden border-t border-slate-100 px-3 py-1.5 bg-slate-50/70 flex items-center gap-1 overflow-x-auto no-scrollbar">
+        <div className="xl:hidden border-t border-zinc-100 px-3 py-1.5 bg-zinc-50/70 flex items-center gap-1 overflow-x-auto no-scrollbar">
           {DOCUMENT_TYPES.map((dt) => {
             const active = quote.documentType === dt.id
             return (
@@ -524,8 +517,8 @@ export default function HomePage() {
                 onClick={() => handleChangeDocType(dt.id)}
                 className={`px-3 py-1 rounded-lg text-[11px] shrink-0 transition ${
                   active
-                    ? 'bg-white text-blue-600 font-bold shadow-xs border border-slate-200/80'
-                    : 'text-slate-600 font-medium'
+                    ? 'bg-[#27272A] text-white font-bold shadow-xs'
+                    : 'text-[#5E6064] font-medium'
                 }`}
               >
                 {dt.label}
@@ -535,14 +528,14 @@ export default function HomePage() {
         </div>
 
         {/* Pestañas Móvil: Editar / Vista Previa */}
-        <div className="lg:hidden border-t border-slate-200 grid grid-cols-2 bg-white">
+        <div className="lg:hidden border-t border-zinc-200 grid grid-cols-2 bg-white">
           <button
             type="button"
             onClick={() => setMobileTab('edit')}
             className={`py-2.5 text-xs font-bold flex items-center justify-center gap-1.5 border-b-2 transition ${
               mobileTab === 'edit'
-                ? 'border-blue-600 text-blue-700 bg-blue-50/30'
-                : 'border-transparent text-slate-500'
+                ? 'border-[#73020C] text-[#73020C] bg-[#73020C]/5'
+                : 'border-transparent text-[#5E6064]'
             }`}
           >
             <Edit3 className="w-3.5 h-3.5" />
@@ -553,8 +546,8 @@ export default function HomePage() {
             onClick={() => setMobileTab('preview')}
             className={`py-2.5 text-xs font-bold flex items-center justify-center gap-1.5 border-b-2 transition ${
               mobileTab === 'preview'
-                ? 'border-blue-600 text-blue-700 bg-blue-50/30'
-                : 'border-transparent text-slate-500'
+                ? 'border-[#73020C] text-[#73020C] bg-[#73020C]/5'
+                : 'border-transparent text-[#5E6064]'
             }`}
           >
             <Eye className="w-3.5 h-3.5" />
@@ -568,7 +561,7 @@ export default function HomePage() {
         <div className="flex flex-col lg:flex-row items-stretch">
           {/* PANEL IZQUIERDO: EDITOR + BARRA RESUMEN FIJA INFERIOR */}
           <section
-            className={`w-full lg:w-[45%] flex flex-col border-r border-slate-200/80 bg-[#f6f6f8] print:hidden no-print ${
+            className={`w-full lg:w-[45%] flex flex-col border-r border-zinc-200/80 bg-[#F4F4F5] print:hidden no-print ${
               mobileTab === 'preview' ? 'hidden lg:flex' : 'flex'
             }`}
           >
@@ -588,35 +581,35 @@ export default function HomePage() {
             </div>
 
             {/* BARRA RESUMEN FIJA INFERIOR (Live Totals + Quick CTA) */}
-            <div className="sticky bottom-0 z-20 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 sm:px-5 py-3 shadow-[0_-4px_16px_rgba(15,23,42,0.05)] flex flex-wrap items-center justify-between gap-3">
+            <div className="sticky bottom-0 z-20 bg-white/95 backdrop-blur-md border-t border-zinc-200 px-4 sm:px-5 py-3 shadow-[0_-4px_16px_rgba(39,39,42,0.06)] flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-4 sm:gap-5">
                 <div className="hidden sm:block">
-                  <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                  <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#5E6064]">
                     Subtotal
                   </span>
-                  <span className="font-mono-num text-xs font-semibold text-slate-700">
+                  <span className="font-mono-num text-xs font-semibold text-[#27272A]">
                     {fmt(totals.subtotal)}
                   </span>
                 </div>
 
                 {totals.taxAmount > 0 && (
                   <div className="hidden sm:block">
-                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#5E6064]">
                       {quote.taxMode === 'global'
                         ? `${quote.globalTaxName || 'IVA'} (${quote.globalTaxRate}%)`
                         : 'Impuestos'}
                     </span>
-                    <span className="font-mono-num text-xs font-semibold text-slate-700">
+                    <span className="font-mono-num text-xs font-semibold text-[#27272A]">
                       {fmt(totals.taxAmount)}
                     </span>
                   </div>
                 )}
 
-                <div className="sm:pl-4 sm:border-l sm:border-slate-200">
-                  <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                <div className="sm:pl-4 sm:border-l sm:border-zinc-200">
+                  <span className="block text-[10px] font-bold uppercase tracking-wider text-[#5E6064]">
                     Total Neto ({currency})
                   </span>
-                  <span className="font-mono-num text-base font-extrabold text-slate-900">
+                  <span className="font-mono-num text-base font-extrabold text-[#27272A]">
                     {fmt(totals.total)}
                   </span>
                 </div>
@@ -626,16 +619,16 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={() => persistCurrentToHistory(false)}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-xs font-semibold text-[#27272A] transition-colors"
                 >
-                  <Save className="w-3.5 h-3.5 text-slate-500" />
+                  <Save className="w-3.5 h-3.5 text-[#5E6064]" />
                   <span>Guardar</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleExportPdf}
                   disabled={Boolean(exporting)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-xs font-bold shadow-sm shadow-blue-600/25 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#73020C] hover:bg-[#5A0209] disabled:opacity-60 text-white text-xs font-bold shadow-sm shadow-[#73020C]/25 transition-colors"
                 >
                   {exporting === 'pdf' ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -655,9 +648,9 @@ export default function HomePage() {
             }`}
           >
             {/* BARRA FLOTANTE TRANSLÚCIDA (Plantillas 1-clic + Carta/A4 + Zoom + Word/Excel/Print) */}
-            <div className="z-20 mb-4 bg-white/90 backdrop-blur-md border border-slate-200/90 shadow-sm rounded-2xl px-2.5 py-1.5 flex flex-wrap items-center justify-center gap-2 print:hidden no-print">
+            <div className="z-20 mb-4 bg-white/90 backdrop-blur-md border border-zinc-200/90 shadow-sm rounded-2xl px-2.5 py-1.5 flex flex-wrap items-center justify-center gap-2 print:hidden no-print">
               {/* 4 Plantillas en 1 clic */}
-              <div className="flex items-center bg-slate-100/90 p-0.5 rounded-xl">
+              <div className="flex items-center bg-zinc-100/90 p-0.5 rounded-xl">
                 {QUICK_TEMPLATE_PILLS.map((tpl) => {
                   const active = profile.design.template === tpl.id
                   return (
@@ -667,8 +660,8 @@ export default function HomePage() {
                       onClick={() => handleUpdateDesign({ template: tpl.id })}
                       className={`px-2.5 py-1 rounded-lg text-xs transition-all ${
                         active
-                          ? 'bg-white text-blue-600 font-bold shadow-xs'
-                          : 'text-slate-600 font-medium hover:text-slate-900'
+                          ? 'bg-[#27272A] text-white font-bold shadow-xs'
+                          : 'text-[#5E6064] font-medium hover:text-[#27272A]'
                       }`}
                     >
                       {tpl.short}
@@ -677,17 +670,17 @@ export default function HomePage() {
                 })}
               </div>
 
-              <div className="h-4 w-px bg-slate-200 hidden sm:block" />
+              <div className="h-4 w-px bg-zinc-200 hidden sm:block" />
 
               {/* Toggle Carta / A4 */}
-              <div className="flex items-center bg-slate-100/90 p-0.5 rounded-lg text-[11px] font-semibold">
+              <div className="flex items-center bg-zinc-100/90 p-0.5 rounded-lg text-[11px] font-semibold">
                 <button
                   type="button"
                   onClick={() => handleUpdateDesign({ paperSize: 'letter' })}
                   className={`px-2 py-1 rounded-md transition ${
                     profile.design.paperSize !== 'a4'
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'text-slate-500 hover:text-slate-800'
+                      ? 'bg-white text-[#27272A] shadow-xs'
+                      : 'text-[#5E6064] hover:text-[#27272A]'
                   }`}
                 >
                   Carta
@@ -697,8 +690,8 @@ export default function HomePage() {
                   onClick={() => handleUpdateDesign({ paperSize: 'a4' })}
                   className={`px-2 py-1 rounded-md transition ${
                     profile.design.paperSize === 'a4'
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'text-slate-500 hover:text-slate-800'
+                      ? 'bg-white text-[#27272A] shadow-xs'
+                      : 'text-[#5E6064] hover:text-[#27272A]'
                   }`}
                 >
                   A4
@@ -706,7 +699,7 @@ export default function HomePage() {
               </div>
 
               {/* Controles de Zoom */}
-              <div className="flex items-center gap-0.5 bg-slate-100/90 px-1.5 py-0.5 rounded-lg text-[11px] font-mono-num font-semibold text-slate-700">
+              <div className="flex items-center gap-0.5 bg-zinc-100/90 px-1.5 py-0.5 rounded-lg text-[11px] font-mono-num font-semibold text-[#27272A]">
                 <button
                   type="button"
                   onClick={() =>
@@ -715,7 +708,7 @@ export default function HomePage() {
                       return Math.max(0.45, Number((curr - 0.1).toFixed(2)))
                     })
                   }
-                  className="p-1 text-slate-500 hover:text-blue-600"
+                  className="p-1 text-[#5E6064] hover:text-[#73020C]"
                   title="Alejar"
                 >
                   <ZoomOut className="w-3.5 h-3.5" />
@@ -725,7 +718,7 @@ export default function HomePage() {
                   onClick={() => setZoomMode('fit')}
                   title="Ajustar al ancho"
                   className={`px-1.5 py-0.5 rounded transition ${
-                    zoomMode === 'fit' ? 'bg-white text-blue-700 shadow-xs' : 'hover:text-slate-900'
+                    zoomMode === 'fit' ? 'bg-white text-[#73020C] shadow-xs' : 'hover:text-[#27272A]'
                   }`}
                 >
                   {Math.round(effectiveScale * 100)}%
@@ -738,14 +731,14 @@ export default function HomePage() {
                       return Math.min(1.15, Number((curr + 0.1).toFixed(2)))
                     })
                   }
-                  className="p-1 text-slate-500 hover:text-blue-600"
+                  className="p-1 text-[#5E6064] hover:text-[#73020C]"
                   title="Acercar"
                 >
                   <ZoomIn className="w-3.5 h-3.5" />
                 </button>
               </div>
 
-              <div className="h-4 w-px bg-slate-200 hidden sm:block" />
+              <div className="h-4 w-px bg-zinc-200 hidden sm:block" />
 
               {/* Accesos rápidos de 1 clic: Word, Excel e Imprimir */}
               <div className="flex items-center gap-1">
@@ -754,12 +747,12 @@ export default function HomePage() {
                   onClick={handleExportDocx}
                   disabled={Boolean(exporting)}
                   title="Exportar Word (.docx)"
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-blue-700 hover:bg-blue-50 transition-colors"
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-[#5E6064] hover:text-[#103B58] hover:bg-[#103B58]/10 transition-colors"
                 >
                   {exporting === 'docx' ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin text-blue-600" />
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[#103B58]" />
                   ) : (
-                    <FileText className="w-3.5 h-3.5 text-blue-600" />
+                    <FileText className="w-3.5 h-3.5 text-[#103B58]" />
                   )}
                   <span className="hidden xl:inline">Word</span>
                 </button>
@@ -769,7 +762,7 @@ export default function HomePage() {
                   onClick={handleExportExcel}
                   disabled={Boolean(exporting)}
                   title="Exportar Excel (.xlsx) con fórmulas"
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 transition-colors"
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-[#5E6064] hover:text-emerald-700 hover:bg-emerald-50 transition-colors"
                 >
                   {exporting === 'xlsx' ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-600" />
@@ -783,7 +776,7 @@ export default function HomePage() {
                   type="button"
                   onClick={handlePrint}
                   title="Imprimir o Guardar PDF nativo"
-                  className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+                  className="p-1.5 rounded-lg text-[#5E6064] hover:text-[#27272A] hover:bg-zinc-100 transition-colors"
                 >
                   <Printer className="w-3.5 h-3.5" />
                 </button>

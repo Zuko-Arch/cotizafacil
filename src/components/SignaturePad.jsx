@@ -89,17 +89,17 @@ export default function SignaturePad({ design, onUpdateDesign }) {
   return (
     <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
-          <PenTool className="w-3.5 h-3.5 text-blue-600" />
+        <span className="text-xs font-semibold text-[#27272A] flex items-center gap-1.5">
+          <PenTool className="w-3.5 h-3.5 text-[#73020C]" />
           Firma Digital / Sello
         </span>
 
-        <div className="inline-flex rounded-lg bg-white border border-slate-200 p-0.5 text-[11px]">
+        <div className="inline-flex rounded-lg bg-white border border-zinc-200 p-0.5 text-[11px]">
           <button
             type="button"
             onClick={() => setMode('draw')}
             className={`px-2 py-0.5 rounded-md font-medium transition ${
-              mode === 'draw' ? 'bg-blue-600 text-white' : 'text-slate-600 hover:text-slate-900'
+              mode === 'draw' ? 'bg-[#27272A] text-white' : 'text-[#5E6064] hover:text-[#27272A]'
             }`}
           >
             Dibujar
@@ -108,7 +108,7 @@ export default function SignaturePad({ design, onUpdateDesign }) {
             type="button"
             onClick={() => setMode('upload')}
             className={`px-2 py-0.5 rounded-md font-medium transition ${
-              mode === 'upload' ? 'bg-blue-600 text-white' : 'text-slate-600 hover:text-slate-900'
+              mode === 'upload' ? 'bg-[#27272A] text-white' : 'text-[#5E6064] hover:text-[#27272A]'
             }`}
           >
             Subir PNG
@@ -138,7 +138,7 @@ export default function SignaturePad({ design, onUpdateDesign }) {
 
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5">
-              {['#0F172A', '#1D4ED8', '#047857'].map((c) => (
+              {['#27272A', '#73020C', '#103B58'].map((c) => (
                 <button
                   key={c}
                   type="button"

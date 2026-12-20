@@ -1,8 +1,9 @@
 import React from 'react'
-import { FileCheck2, ShieldCheck } from 'lucide-react'
+import { ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { SITE_CONFIG } from '../utils/siteConfig'
 import AdSlot from './AdSlot'
+import BzartBrandMark from './BzartBrandMark'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
@@ -10,7 +11,7 @@ export default function Footer({ showAd = true }) {
   const year = CURRENT_YEAR
 
   return (
-    <footer className="print:hidden no-print bg-slate-900 text-slate-300 border-t border-slate-800">
+    <footer className="print:hidden no-print bg-[#27272A] text-zinc-300 border-t border-zinc-800">
       {showAd && (
         <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-8">
           <AdSlot slotId={SITE_CONFIG.adsense.slots.footerBanner} format="horizontal" />
@@ -18,38 +19,42 @@ export default function Footer({ showAd = true }) {
       )}
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-800">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-zinc-700/70">
           <div className="md:col-span-5 space-y-3">
-            <Link to="/" className="inline-flex items-center gap-2 text-white font-extrabold text-lg">
-              <span className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center">
-                <FileCheck2 className="w-4 h-4 text-white" />
-              </span>
-              {SITE_CONFIG.appName}
+            <Link to="/" className="inline-block">
+              <BzartBrandMark variant="dark" showToolBadge={true} size="sm" />
             </Link>
-            <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
-              Generador gratuito e ilimitado de cotizaciones, presupuestos, facturas proforma y
-              recibos profesionales. Procesamiento 100% local en tu navegador, sin marcas de agua.
+            <p className="text-[11px] font-medium tracking-wide text-[#F7B718]">
+              {SITE_CONFIG.brandSlogan}
+            </p>
+            <p className="text-xs text-zinc-400 leading-relaxed max-w-sm">
+              Suite gratuita de herramientas digitales de <strong>{SITE_CONFIG.brandName}</strong>{' '}
+              para emprendedores y freelancers. Diseña cotizaciones, presupuestos y recibos sin
+              marcas de agua y 100% desde tu navegador.
             </p>
             <p className="inline-flex items-center gap-1.5 text-[11px] text-emerald-400 font-medium">
-              <ShieldCheck className="w-3.5 h-3.5" /> Privacidad Local-First · Tus datos no salen de tu equipo
+              <ShieldCheck className="w-3.5 h-3.5" /> Privacidad Local-First · Tus datos no salen de
+              tu equipo
             </p>
           </div>
 
           <div className="md:col-span-3 space-y-2.5">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-white">Herramienta</h3>
+            <h3 className="font-heading text-xs font-bold uppercase tracking-wider text-white">
+              Herramienta
+            </h3>
             <ul className="space-y-1.5 text-xs">
               <li>
-                <Link to="/" className="hover:text-white transition">
+                <Link to="/" className="hover:text-[#F7B718] transition">
                   Crear Cotización Gratis
                 </Link>
               </li>
               <li>
-                <Link to="/acerca" className="hover:text-white transition">
-                  Acerca del Proyecto
+                <Link to="/acerca" className="hover:text-[#F7B718] transition">
+                  Acerca de BZart Web
                 </Link>
               </li>
               <li>
-                <Link to="/contacto" className="hover:text-white transition">
+                <Link to="/contacto" className="hover:text-[#F7B718] transition">
                   Contacto y Sugerencias
                 </Link>
               </li>
@@ -57,32 +62,33 @@ export default function Footer({ showAd = true }) {
           </div>
 
           <div className="md:col-span-4 space-y-2.5">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+            <h3 className="font-heading text-xs font-bold uppercase tracking-wider text-white">
               Legal y Transparencia
             </h3>
             <ul className="space-y-1.5 text-xs">
               <li>
-                <Link to="/privacidad" className="hover:text-white transition">
+                <Link to="/privacidad" className="hover:text-[#F7B718] transition">
                   Política de Privacidad y Cookies
                 </Link>
               </li>
               <li>
-                <Link to="/terminos" className="hover:text-white transition">
+                <Link to="/terminos" className="hover:text-[#F7B718] transition">
                   Términos y Condiciones de Uso
                 </Link>
               </li>
             </ul>
-            <p className="text-[11px] text-slate-500 pt-1">
-              Contacto: <span className="text-slate-300">{SITE_CONFIG.contactEmail}</span>
+            <p className="text-[11px] text-zinc-400 pt-1">
+              Contacto: <span className="text-zinc-200">{SITE_CONFIG.contactEmail}</span>
             </p>
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-zinc-400">
           <p>
-            © {year} {SITE_CONFIG.appName}. Todos los derechos reservados.
+            © {year} {SITE_CONFIG.brandName} · {SITE_CONFIG.toolName}. Todos los derechos
+            reservados.
           </p>
-          <p>Hecho para emprendedores, freelancers y PyMEs · 100% Client-Side</p>
+          <p>Herramientas digitales gratuitas para emprendedores · 100% Client-Side</p>
         </div>
       </div>
     </footer>

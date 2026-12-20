@@ -24,17 +24,19 @@ export default function ContactPage() {
     >
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
         <div className="md:col-span-5 space-y-4">
-          <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
-            <div className="w-9 h-9 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center">
+          <div className="p-4 rounded-xl border border-zinc-200 bg-zinc-50 space-y-2">
+            <div className="w-9 h-9 rounded-lg bg-[#73020C]/10 text-[#73020C] flex items-center justify-center">
               <Mail className="w-5 h-5" />
             </div>
-            <h2 className="text-sm font-bold text-slate-900">Correo electrónico directo</h2>
-            <p className="text-xs text-slate-600">
+            <h2 className="font-heading text-sm font-bold text-[#27272A]">
+              Correo electrónico directo
+            </h2>
+            <p className="text-xs text-[#5E6064]">
               Para soporte, sugerencias de mejoras, reportes de errores o consultas comerciales:
             </p>
             <a
               href={`mailto:${SITE_CONFIG.contactEmail}`}
-              className="inline-block text-sm font-bold text-blue-600 hover:underline break-all"
+              className="inline-block text-sm font-bold text-[#73020C] hover:underline break-all"
             >
               {SITE_CONFIG.contactEmail}
             </a>
@@ -107,7 +109,7 @@ export default function ContactPage() {
 
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#73020C] hover:bg-[#5A0209] text-white text-sm font-semibold transition"
           >
             <Send className="w-4 h-4" />
             Abrir correo y enviar mensaje
