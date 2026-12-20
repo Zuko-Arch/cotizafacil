@@ -2,9 +2,9 @@ import React, { useState } from 'react'
 import {
   CheckCircle2,
   ChevronDown,
+  Cloud,
   FileSpreadsheet,
   FileText,
-  HardDrive,
   Lock,
   Palette,
   ShieldCheck,
@@ -17,49 +17,49 @@ const STEPS = [
   {
     number: '01',
     title: 'Sube tu logotipo y personaliza tu marca',
-    text: 'Arrastra tu logo en PNG, JPG, WEBP o SVG. Nuestra herramienta analiza los píxeles en tu navegador, detecta tu color primario y secundario, y ajusta el contraste del texto automáticamente para una legibilidad perfecta.',
+    text: 'Arrastra tu logo en PNG, JPG, WEBP o SVG. El sistema extrae automáticamente los colores de tu marca y recomienda el mejor contraste de lectura para un acabado impecable.',
   },
   {
     number: '02',
-    title: 'Completa tus datos y los de tu cliente',
-    text: 'Ingresa tu información fiscal (NIT, DUI, RFC, RUC, RUT o CIF), título del proyecto, folio correlativo y vigencia. Tus datos de emisor quedan guardados localmente para no volver a escribirlos.',
+    title: 'Completa los datos de tu empresa y cliente',
+    text: 'Ingresa tu información comercial, título del proyecto, folio correlativo y días de vigencia. Los datos de tu empresa se conservan listos para tus próximas cotizaciones.',
   },
   {
     number: '03',
     title: 'Detalla productos, servicios y extras opcionales',
-    text: 'Agrega cantidades, precios, descuentos por renglón, fotos miniatura y marca servicios adicionales como "Opcional" para ofrecer upsells claros sin inflar el monto total de tu presupuesto.',
+    text: 'Agrega cantidades, precios, descuentos por concepto, fotografías de referencia y marca servicios adicionales como "Opcional" para ofrecer mejoras sin alterar el total principal.',
   },
   {
     number: '04',
-    title: 'Exporta en PDF, Word o Excel y envía por WhatsApp',
-    text: 'Descarga un PDF limpio sin marcas de agua, un documento Word (.docx) editable o una hoja de cálculo Excel (.xlsx) con fórmulas reales. Además, copia el resumen comercial listo para pegar en WhatsApp.',
+    title: 'Descarga en PDF, Word o Excel y comparte por WhatsApp',
+    text: 'Obtén un PDF limpio sin marcas de agua, un documento Word (.docx) editable o una hoja de cálculo Excel (.xlsx) con fórmulas listas. También puedes copiar el resumen comercial para WhatsApp en un clic.',
   },
 ]
 
 const FAQS = [
   {
     q: '¿BZart Web — Cotiza es realmente gratis e ilimitado?',
-    a: 'Sí. Puedes generar y descargar todas las cotizaciones, presupuestos, facturas proforma y recibos que necesites sin marcas de agua, sin límites mensuales y sin crear una cuenta. El proyecto se financia con espacios publicitarios discretos fuera del área de edición y nunca aparecen en tus documentos.',
+    a: 'Sí. Puedes crear y descargar todas las cotizaciones, presupuestos, facturas proforma y recibos que necesites sin marcas de agua, sin límites mensuales y sin pagos ocultos.',
   },
   {
-    q: '¿Dónde se guardan mis datos, mi logo y la información de mis clientes?',
-    a: 'Todo se procesa y almacena al 100% dentro de tu propio navegador mediante localStorage e IndexedDB (arquitectura Local-First). Ningún archivo, precio, cliente o firma se sube a servidores de terceros.',
+    q: '¿Necesito registrarme para crear una cotización?',
+    a: 'No es obligatorio. Puedes abrir la herramienta y generar tus documentos al instante sin crear cuenta. Si deseas guardar tu historial y acceder a tus cotizaciones desde cualquier computadora o teléfono, puedes iniciar sesión gratis.',
   },
   {
-    q: '¿Los archivos de Word (.docx) y Excel (.xlsx) son editables de verdad?',
-    a: 'Totalmente. El archivo Word (.docx) conserva tu logotipo, firma digital, colores de marca y tablas nativas editables. El archivo Excel (.xlsx) incluye fórmulas reales (=D*E*(1-F) y =SUM(...)) excluyendo automáticamente los conceptos opcionales para que puedas seguir trabajando tus números sin errores.',
+    q: '¿Los archivos de Word (.docx) y Excel (.xlsx) son editables?',
+    a: 'Totalmente. El archivo Word (.docx) conserva tu logotipo, firma digital, colores corporativos y tablas editables. El archivo Excel (.xlsx) incluye fórmulas automáticas de multiplicación y suma, separando los conceptos opcionales para evitar errores en tus totales.',
   },
   {
-    q: '¿Qué pasa si cambio de computadora o borro los datos del navegador?',
-    a: 'Desde el botón "Historial / Respaldo" en la barra superior puedes exportar un archivo .json portátil con tu perfil, logotipo, firma, catálogo de servicios frecuentes y todo tu historial. Puedes importarlo en cualquier otro dispositivo en segundos.',
+    q: '¿Cómo accedo a mis cotizaciones desde otro dispositivo?',
+    a: 'Tienes dos opciones muy sencillas: iniciar sesión con tu cuenta gratuita para mantener tus documentos sincronizados automáticamente, o descargar una copia de seguridad desde el menú "Historial" e importarla cuando quieras.',
   },
   {
-    q: '¿Funciona con impuestos y monedas de Latinoamérica y España?',
-    a: 'Sí. Incluye 20 divisas (USD, EUR, MXN, COP, ARS, CLP, PEN, GTQ, SVC, HNL, NIO, CRC, PAB, DOP, BOB, PYG, UYU, VES, BRL y GBP), etiqueta fiscal editable (NIT, DUI, RFC, RUC, RUT, CUIT, CIF) y cálculo de impuestos global, por renglón o exento.',
+    q: '¿Funciona con monedas e impuestos de Latinoamérica, Estados Unidos y España?',
+    a: 'Sí. Incluye 20 divisas (USD, EUR, MXN, COP, ARS, CLP, PEN, GTQ, SVC, HNL, NIO, CRC, PAB, DOP, BOB, PYG, UYU, VES, BRL y GBP), etiqueta fiscal personalizable (NIT, DUI, RFC, RUC, RUT, CUIT, CIF) y cálculo de impuestos global, por concepto o exento.',
   },
   {
-    q: '¿Cuál es la diferencia entre descargar PDF directo e Imprimir / Guardar PDF?',
-    a: 'La descarga directa genera automáticamente el archivo .pdf listo para enviar. Si necesitas nitidez vectorial perfecta en documentos muy largos con muchas páginas, también puedes usar el botón "Imprimir" y elegir "Guardar como PDF" en tu navegador; nuestra hoja de estilos @media print oculta automáticamente menús y anuncios.',
+    q: '¿Qué tipos de documentos comerciales puedo generar?',
+    a: 'En la barra superior puedes alternar en un clic entre Cotización, Presupuesto, Factura Proforma y Recibo, adaptando automáticamente el título y el prefijo del folio.',
   },
 ]
 
@@ -79,9 +79,8 @@ export default function EditorialSection() {
               Cómo crear una cotización profesional paso a paso
             </h2>
             <p className="mt-2.5 text-sm sm:text-base text-[#5E6064] leading-relaxed">
-              Una cotización clara, ordenada y alineada con tu identidad visual transmite confianza
-              inmediata y acelera la aprobación del cliente. Sigue estos cuatro pasos para preparar
-              propuestas comerciales que cierran más ventas:
+              Una propuesta comercial clara, ordenada y alineada con tu identidad visual transmite
+              confianza desde el primer vistazo y facilita la aprobación de tus clientes:
             </p>
           </div>
 
@@ -94,7 +93,9 @@ export default function EditorialSection() {
                 <span className="inline-block text-xs font-mono font-extrabold text-[#73020C] bg-[#73020C]/10 px-2.5 py-1 rounded-lg">
                   PASO {step.number}
                 </span>
-                <h3 className="font-heading mt-3 text-base font-bold text-[#27272A]">{step.title}</h3>
+                <h3 className="font-heading mt-3 text-base font-bold text-[#27272A]">
+                  {step.title}
+                </h3>
                 <p className="mt-1.5 text-sm text-[#5E6064] leading-relaxed">{step.text}</p>
               </article>
             ))}
@@ -107,12 +108,12 @@ export default function EditorialSection() {
             </h3>
             <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs sm:text-sm text-zinc-200">
               {[
-                'Folio único y fecha de vigencia (evita disputas por cambios de precio).',
-                'Desglose transparente por unidad, cantidad, precio y descuento.',
-                'Separación de impuestos locales (IVA, IGV, ITBIS) o exención.',
-                'Opciones extra separadas del total para aumentar tu ticket promedio.',
-                'Condiciones de anticipo, tiempo de entrega y datos bancarios claros.',
-                'Bloque de firma digital y espacio de aceptación formal del cliente.',
+                'Folio único y fecha de vigencia para dar claridad sobre tus precios.',
+                'Desglose transparente por unidad, cantidad, precio unitario y descuentos.',
+                'Separación clara de impuestos aplicables (IVA, IGV, ITBIS) o exención.',
+                'Servicios opcionales separados del total para presentar alternativas.',
+                'Condiciones de pago, tiempos de entrega y datos bancarios visibles.',
+                'Firma digital o sello junto al espacio de aceptación del cliente.',
               ].map((tip, i) => (
                 <div key={i} className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#F7B718] shrink-0 mt-0.5" />
@@ -123,28 +124,26 @@ export default function EditorialSection() {
           </div>
         </div>
 
-        {/* Espacio publicitario intermedio discreto entre bloques editoriales */}
+        {/* Espacio publicitario intermedio (se muestra solo cuando anuncios están activos) */}
         <AdSlot slotId={SITE_CONFIG.adsense.slots.betweenEditorial} format="inArticle" />
 
-        {/* Privacidad Local-First */}
+        {/* Ventajas pensadas para negocios */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-3">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wide">
-              <ShieldCheck className="w-3.5 h-3.5" /> Arquitectura 100% Local-First
+              <ShieldCheck className="w-3.5 h-3.5" /> Diseñado para emprendedores y negocios
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              Por qué tus datos están 100% seguros (procesamiento local sin servidores)
+            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#27272A] tracking-tight">
+              Agilidad, privacidad y presentación ejecutiva en un solo lugar
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              A diferencia de plataformas SaaS tradicionales que te obligan a crear cuentas y
-              almacenan tus precios, clientes y márgenes en bases de datos en la nube,{' '}
-              <strong>CotizaFácil ejecuta toda la lógica directamente en tu navegador</strong>.
+              En <strong>BZart Web</strong> creamos herramientas prácticas para que dediques menos
+              tiempo a formatear documentos y más tiempo a cerrar ventas con una imagen impecable.
             </p>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              La extracción de colores desde tu logotipo, la generación del PDF, el ensamblado de
-              documentos Word (<code>.docx</code>) y el cálculo de hojas Excel (<code>.xlsx</code>)
-              ocurren localmente en la memoria de tu dispositivo. Tus documentos nunca viajan por
-              internet hacia un servidor nuestro.
+              Trabaja al instante sin trámites complicados, personaliza cada detalle con los colores
+              de tu logotipo y, cuando quieras llevar tu catálogo e historial contigo, inicia sesión
+              en tu cuenta gratuita para consultarlos desde cualquier dispositivo.
             </p>
           </div>
 
@@ -152,23 +151,23 @@ export default function EditorialSection() {
             {[
               {
                 icon: Lock,
-                title: 'Cero registro',
-                desc: 'Empieza a cotizar al instante sin contraseñas ni spam.',
+                title: 'Uso inmediato',
+                desc: 'Empieza a cotizar al instante, sin bloqueos ni marcas de agua.',
               },
               {
-                icon: HardDrive,
-                title: 'IndexedDB local',
-                desc: 'Historial ilimitado y respaldo portátil en archivo .json.',
+                icon: Cloud,
+                title: 'Acceso multi-equipo',
+                desc: 'Inicia sesión cuando quieras para consultar tus documentos donde estés.',
               },
               {
                 icon: Palette,
-                title: 'Marca automática',
-                desc: 'Detecta colores del logo con contraste accesible WCAG.',
+                title: 'Identidad de marca',
+                desc: 'Extrae la paleta de tu logo y adapta la cabecera automáticamente.',
               },
               {
                 icon: FileSpreadsheet,
                 title: 'PDF, Word y Excel',
-                desc: 'Exportación real con fórmulas y cero marcas de agua.',
+                desc: 'Descarga en formatos listos para enviar o seguir editando.',
               },
             ].map((card) => {
               const Icon = card.icon

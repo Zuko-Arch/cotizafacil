@@ -538,7 +538,7 @@ export function analyzeLogoPixels(data, w, h) {
       logoBgColor: deepHarmoniousBg,
       logoTone: 'light',
       palette: extractedPalette,
-      recommendation: `Tono claro (${domHex}) detectado · Fondo oscuro armónico (${deepHarmoniousBg}) en la zona del logo para asegurar contraste WCAG sobre hoja clara.`,
+      recommendation: `Tono claro (${domHex}) detectado · Fondo oscuro armónico (${deepHarmoniousBg}) en la zona del logo para asegurar una lectura nítida sobre hoja clara.`,
     }
   }
 

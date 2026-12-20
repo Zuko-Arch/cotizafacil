@@ -488,16 +488,20 @@ export default function HomePage() {
       {/* BARRA SUPERIOR LIMPIA DE 3 ZONAS (Marca BZart Web) */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-zinc-200/90 shadow-[0_1px_3px_rgba(39,39,42,0.06)] print:hidden no-print">
         <div className="max-w-[1680px] mx-auto px-2.5 sm:px-6 py-2.5 flex items-center justify-between gap-2 sm:gap-3">
-          {/* Izquierda: Imagotipo oficial BZart Web + Cotiza + Auto-guardado */}
+          {/* Izquierda: Imagotipo oficial BZart Web + Cotiza + Estado */}
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             <BzartBrandMark variant="light" showToolBadge={true} size="sm" />
 
             <div
-              title="Tus datos se guardan automáticamente solo en tu navegador"
+              title={
+                user
+                  ? `Sesión activa (${user.email})`
+                  : 'Tus avances se guardan automáticamente mientras editas'
+              }
               className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold border border-emerald-200/70"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Guardado local</span>
+              <span>{user ? 'Sincronizado' : 'Guardado automático'}</span>
             </div>
           </div>
 
@@ -525,12 +529,12 @@ export default function HomePage() {
             })}
           </nav>
 
-          {/* Derecha: Grupo ergonómico sin saturación + Split-Button principal */}
+          {/* Derecha: Acciones principales + Iniciar sesión destacado en la esquina superior derecha */}
           <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setHistoryOpen(true)}
-              className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg text-xs font-semibold text-[#5E6064] hover:text-[#27272A] hover:bg-zinc-100 transition-colors"
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold text-[#5E6064] hover:text-[#27272A] hover:bg-zinc-100 transition-colors"
             >
               <History className="w-4 h-4 text-[#5E6064]" />
               <span className="hidden md:inline">Historial</span>
@@ -551,30 +555,12 @@ export default function HomePage() {
 
             <button
               type="button"
-              onClick={() => setAuthOpen(true)}
-              title={user ? `Conectado como ${user.email}` : 'Iniciar sesión para guardar en la nube'}
-              className={`inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
-                user
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-800 hover:bg-emerald-100'
-                  : 'bg-white border-zinc-200 text-[#27272A] hover:bg-zinc-50'
-              }`}
-            >
-              {user ? (
-                <Cloud className="w-3.5 h-3.5 text-emerald-600" />
-              ) : (
-                <User className="w-3.5 h-3.5 text-[#5E6064]" />
-              )}
-              <span className="hidden lg:inline">{user ? 'Nube activa' : 'Entrar'}</span>
-            </button>
-
-            <button
-              type="button"
               onClick={handleCopyWhatsApp}
               title="Copiar resumen comercial para WhatsApp"
-              className="inline-flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200/80 transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200/80 transition-colors"
             >
               <MessageCircle className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">WhatsApp</span>
+              <span className="hidden md:inline">WhatsApp</span>
             </button>
 
             {/* Primary Split-Button: Descargar PDF (Vino Profundo BZart #73020C) */}
@@ -583,7 +569,7 @@ export default function HomePage() {
                 type="button"
                 onClick={handleExportPdf}
                 disabled={Boolean(exporting)}
-                className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-l-lg bg-[#73020C] hover:bg-[#5A0209] disabled:opacity-60 text-white text-xs font-bold transition-colors"
+                className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-1.5 rounded-l-lg bg-[#73020C] hover:bg-[#5A0209] disabled:opacity-60 text-white text-xs font-bold transition-colors"
               >
                 {exporting === 'pdf' ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -638,9 +624,21 @@ export default function HomePage() {
                     <div>
                       <span className="block">Exportar Excel (.xlsx)</span>
                       <span className="block text-[10px] font-normal text-[#5E6064]">
-                        Con fórmulas reales =SUM()
+                        Con fórmulas automáticas
                       </span>
                     </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setExportMenuOpen(false)
+                      handleCopyWhatsApp()
+                    }}
+                    className="sm:hidden w-full flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-50 transition-colors text-left"
+                  >
+                    <MessageCircle className="w-4 h-4 text-emerald-600" />
+                    <span>Copiar resumen WhatsApp</span>
                   </button>
 
                   <div className="my-1 border-t border-zinc-100" />
@@ -651,11 +649,32 @@ export default function HomePage() {
                     className="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-[#27272A] hover:bg-zinc-50 transition-colors text-left"
                   >
                     <Printer className="w-4 h-4 text-[#5E6064]" />
-                    <span>Imprimir / PDF Nativo</span>
+                    <span>Imprimir / Guardar PDF</span>
                   </button>
                 </div>
               )}
             </div>
+
+            {/* ESQUINA SUPERIOR DERECHA: Botón Iniciar sesión / Mi cuenta con color destacado */}
+            <button
+              type="button"
+              data-testid="top-right-login-btn"
+              onClick={() => setAuthOpen(true)}
+              title={user ? `Conectado como ${user.email}` : 'Iniciar sesión o crear cuenta gratis'}
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold shadow-sm transition-all ${
+                user
+                  ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-600/20'
+                  : 'bg-[#F7B718] hover:bg-[#E5A610] text-[#27272A] border border-[#D99B0E]/40 shadow-[#F7B718]/25'
+              }`}
+            >
+              {user ? (
+                <Cloud className="w-3.5 h-3.5 text-white shrink-0" />
+              ) : (
+                <User className="w-3.5 h-3.5 text-[#27272A] shrink-0" />
+              )}
+              <span className="sm:hidden">{user ? 'Cuenta' : 'Entrar'}</span>
+              <span className="hidden sm:inline">{user ? 'Mi cuenta' : 'Iniciar sesión'}</span>
+            </button>
           </div>
         </div>
 
@@ -955,10 +974,14 @@ export default function HomePage() {
           </section>
         </div>
 
-        {/* BANNER PUBLICITARIO HORIZONTAL DISCRETO DEBAJO DE LA HERRAMIENTA */}
-        <div className="px-4 sm:px-6 py-8 bg-[#f6f6f8] border-t border-slate-200/70">
-          <AdSlot slotId={SITE_CONFIG.adsense.slots.belowTool} format="horizontal" />
-        </div>
+        {/* BANNER PUBLICITARIO HORIZONTAL DISCRETO DEBAJO DE LA HERRAMIENTA (solo activo con AdSense real) */}
+        {SITE_CONFIG.adsense.enabled &&
+          SITE_CONFIG.adsense.clientId &&
+          !SITE_CONFIG.adsense.clientId.includes('XXXX') && (
+            <div className="px-4 sm:px-6 py-8 bg-[#f6f6f8] border-t border-slate-200/70">
+              <AdSlot slotId={SITE_CONFIG.adsense.slots.belowTool} format="horizontal" />
+            </div>
+          )}
       </main>
 
       {/* CONTENIDO EDITORIAL SEO PARA ADSENSE Y GOOGLE */}
@@ -987,7 +1010,7 @@ export default function HomePage() {
           setServices(restored.services)
           setClients(restored.clients)
           setHistory(restored.history)
-          showToast('Respaldo JSON restaurado correctamente.')
+          showToast('Copia de seguridad restaurada correctamente.')
         }}
       />
 

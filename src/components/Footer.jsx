@@ -9,10 +9,16 @@ const CURRENT_YEAR = new Date().getFullYear()
 
 export default function Footer({ showAd = true }) {
   const year = CURRENT_YEAR
+  const adsActive = Boolean(
+    showAd &&
+      SITE_CONFIG.adsense.enabled &&
+      SITE_CONFIG.adsense.clientId &&
+      !SITE_CONFIG.adsense.clientId.includes('XXXX')
+  )
 
   return (
     <footer className="print:hidden no-print bg-[#27272A] text-zinc-300 border-t border-zinc-800">
-      {showAd && (
+      {adsActive && (
         <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-8">
           <AdSlot slotId={SITE_CONFIG.adsense.slots.footerBanner} format="horizontal" />
         </div>
@@ -28,13 +34,12 @@ export default function Footer({ showAd = true }) {
               {SITE_CONFIG.brandSlogan}
             </p>
             <p className="text-xs text-zinc-400 leading-relaxed max-w-sm">
-              Suite gratuita de herramientas digitales de <strong>{SITE_CONFIG.brandName}</strong>{' '}
-              para emprendedores y freelancers. Diseña cotizaciones, presupuestos y recibos sin
-              marcas de agua y 100% desde tu navegador.
+              Herramientas digitales gratuitas de <strong>{SITE_CONFIG.brandName}</strong> para
+              emprendedores, freelancers y empresas. Crea cotizaciones, presupuestos y recibos
+              profesionales sin marcas de agua.
             </p>
             <p className="inline-flex items-center gap-1.5 text-[11px] text-emerald-400 font-medium">
-              <ShieldCheck className="w-3.5 h-3.5" /> Privacidad Local-First · Tus datos no salen de
-              tu equipo
+              <ShieldCheck className="w-3.5 h-3.5" /> Gratis, privado y sin marcas de agua
             </p>
           </div>
 
@@ -77,9 +82,18 @@ export default function Footer({ showAd = true }) {
                 </Link>
               </li>
             </ul>
-            <p className="text-[11px] text-zinc-400 pt-1">
-              Contacto: <span className="text-zinc-200">{SITE_CONFIG.contactEmail}</span>
-            </p>
+            {SITE_CONFIG.contactEmail ? (
+              <p className="text-[11px] text-zinc-400 pt-1">
+                Contacto: <span className="text-zinc-200">{SITE_CONFIG.contactEmail}</span>
+              </p>
+            ) : (
+              <p className="text-[11px] text-zinc-400 pt-1">
+                ¿Dudas o sugerencias?{' '}
+                <Link to="/contacto" className="text-zinc-200 hover:text-[#F7B718] underline">
+                  Escríbenos aquí
+                </Link>
+              </p>
+            )}
           </div>
         </div>
 
@@ -88,7 +102,7 @@ export default function Footer({ showAd = true }) {
             © {year} {SITE_CONFIG.brandName} · {SITE_CONFIG.toolName}. Todos los derechos
             reservados.
           </p>
-          <p>Herramientas digitales gratuitas para emprendedores · 100% Client-Side</p>
+          <p>Herramientas digitales gratuitas para emprendedores</p>
         </div>
       </div>
     </footer>

@@ -88,7 +88,7 @@ const QuoteDocument = forwardRef(function QuoteDocument({ quote, profile }, ref)
             <div className="max-w-[58%]">
               {renderLogo()}
               <h1 className="text-xl font-bold tracking-tight leading-snug">
-                {business.name || 'Nombre de tu Negocio'}
+                {business.name || 'Nombre de tu Empresa'}
               </h1>
               <div className="mt-1.5 space-y-0.5 text-xs opacity-85 doc-body-text">
                 {business.taxId && (
@@ -216,7 +216,7 @@ const QuoteDocument = forwardRef(function QuoteDocument({ quote, profile }, ref)
               >
                 {renderLogo()}
                 <h1 className="text-lg font-bold uppercase tracking-wide">
-                  {business.name || 'Nombre de tu Negocio'}
+                  {business.name || 'Nombre de tu Empresa'}
                 </h1>
                 <div
                   className="mt-1 text-[11px] space-y-0.5 doc-body-text"
@@ -388,7 +388,7 @@ const QuoteDocument = forwardRef(function QuoteDocument({ quote, profile }, ref)
                 Preparado para
               </p>
               <p className="text-sm font-bold text-slate-900">
-                {quote.client?.name || 'Nombre del Cliente o Empresa'}
+                {quote.client?.name || 'Nombre del Cliente'}
               </p>
               <div className="mt-1 space-y-0.5 text-xs text-slate-600 doc-body-text">
                 {quote.client?.contactPerson && <p>Atención: {quote.client.contactPerson}</p>}
@@ -521,7 +521,7 @@ const QuoteDocument = forwardRef(function QuoteDocument({ quote, profile }, ref)
                                 isOpt ? 'text-amber-900' : 'text-slate-900'
                               }`}
                             >
-                              {item.description || 'Concepto sin descripción'}
+                              {item.description || 'Producto o servicio'}
                             </span>
                             {isOpt && (
                               <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wide bg-amber-200/80 text-amber-900">

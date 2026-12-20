@@ -34,7 +34,7 @@ export default function DownloadSuccessModal({
                 ¡Tu documento se descargó con éxito!
               </h3>
               <p className="text-xs text-slate-500">
-                Generado 100% en tu navegador sin marcas de agua.
+                Documento listo para enviar a tu cliente, sin marcas de agua.
               </p>
             </div>
           </div>

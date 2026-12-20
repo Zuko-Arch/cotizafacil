@@ -8,8 +8,8 @@ export const SITE_CONFIG = {
   toolName: 'Cotiza',
   appName: 'BZart Web — Cotiza',
   tagline: 'Herramienta gratuita de cotizaciones para emprendedores',
-  domain: 'https://tu-dominio.com',
-  contactEmail: 'hola@tu-dominio.com',
+  domain: 'https://bzart-cotiza.bzartweb.workers.dev',
+  contactEmail: '',
   lastLegalUpdate: 'Diciembre 2026',
 
   brandColors: {

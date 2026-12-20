@@ -1,15 +1,35 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import {
   CheckCircle2,
-  Cloud,
   CloudUpload,
   Loader2,
   LogOut,
   Mail,
   ShieldCheck,
+  UserCheck,
   X,
 } from 'lucide-react'
 import { isSupabaseConfigured, supabase } from '../utils/supabaseClient'
+
+function formatAuthError(rawMessage) {
+  const msg = (rawMessage || '').toLowerCase()
+  if (msg.includes('invalid login credentials')) {
+    return 'Correo o contraseña incorrectos. Verifica tus datos e inténtalo de nuevo.'
+  }
+  if (msg.includes('user already registered')) {
+    return 'Este correo ya tiene una cuenta registrada. Cambia a la pestaña "Iniciar sesión".'
+  }
+  if (msg.includes('email not confirmed')) {
+    return 'Debes confirmar tu correo electrónico antes de entrar. Revisa tu bandeja de entrada.'
+  }
+  if (msg.includes('password should be at least')) {
+    return 'La contraseña debe tener al menos 6 caracteres.'
+  }
+  if (msg.includes('rate limit') || msg.includes('too many requests')) {
+    return 'Demasiados intentos seguidos. Espera un momento antes de volver a intentarlo.'
+  }
+  return 'No se pudo completar el acceso. Verifica tu correo y contraseña.'
+}
 
 export default function AuthModal({
   isOpen,
@@ -24,7 +44,33 @@ export default function AuthModal({
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
+  const [googleEnabled, setGoogleEnabled] = useState(false)
   const [message, setMessage] = useState({ type: '', text: '' })
+
+  useEffect(() => {
+    if (!isOpen || user || !isSupabaseConfigured) return
+    let active = true
+    const baseUrl = import.meta.env.VITE_SUPABASE_URL
+    const apiKey = import.meta.env.VITE_SUPABASE_ANON_KEY
+    if (!baseUrl || !apiKey) return undefined
+
+    fetch(`${baseUrl}/auth/v1/settings`, {
+      headers: { apikey: apiKey },
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active) {
+          setGoogleEnabled(Boolean(data?.external?.google))
+        }
+      })
+      .catch(() => {
+        if (active) setGoogleEnabled(false)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [isOpen, user])
 
   if (!isOpen) return null
 
@@ -33,7 +79,7 @@ export default function AuthModal({
     if (!isSupabaseConfigured || !supabase) {
       setMessage({
         type: 'error',
-        text: 'Supabase aún no está configurado en las variables de entorno.',
+        text: 'El servicio de cuentas no está disponible en este momento.',
       })
       return
     }
@@ -41,12 +87,17 @@ export default function AuthModal({
     setMessage({ type: '', text: '' })
     try {
       if (mode === 'signup') {
-        const { error } = await supabase.auth.signUp({ email, password })
+        const { data, error } = await supabase.auth.signUp({ email, password })
         if (error) throw error
-        setMessage({
-          type: 'success',
-          text: '¡Cuenta creada! Revisa tu correo para confirmar (si está activada la confirmación) e inicia sesión.',
-        })
+        if (data?.session) {
+          setMessage({ type: 'success', text: '¡Cuenta creada! Sesión iniciada.' })
+          setTimeout(() => onClose(), 500)
+        } else {
+          setMessage({
+            type: 'success',
+            text: '¡Cuenta creada! Revisa tu bandeja de correo para confirmar tu cuenta y luego inicia sesión.',
+          })
+        }
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password })
         if (error) throw error
@@ -56,7 +107,7 @@ export default function AuthModal({
     } catch (err) {
       setMessage({
         type: 'error',
-        text: err?.message || 'No se pudo completar la autenticación. Verifica tus datos.',
+        text: formatAuthError(err?.message),
       })
     } finally {
       setLoading(false)
@@ -64,7 +115,7 @@ export default function AuthModal({
   }
 
   const handleGoogleLogin = async () => {
-    if (!isSupabaseConfigured || !supabase) return
+    if (!isSupabaseConfigured || !supabase || !googleEnabled) return
     setLoading(true)
     setMessage({ type: '', text: '' })
     try {
@@ -73,12 +124,10 @@ export default function AuthModal({
         options: { redirectTo: window.location.origin },
       })
       if (error) throw error
-    } catch (err) {
+    } catch {
       setMessage({
         type: 'error',
-        text:
-          err?.message ||
-          'El inicio con Google requiere activar el proveedor Google en el panel de Supabase Auth.',
+        text: 'No fue posible conectar con Google en este momento. Inicia sesión con tu correo.',
       })
       setLoading(false)
     }
@@ -92,21 +141,21 @@ export default function AuthModal({
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Cuenta y sincronización en la nube"
+        aria-label="Acceso a tu cuenta"
         className="w-full max-w-md rounded-2xl bg-white shadow-2xl border border-zinc-200 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="px-6 py-4 bg-[#27272A] text-white flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#73020C] flex items-center justify-center">
-              <Cloud className="w-4 h-4 text-white" />
+            <div className="w-8 h-8 rounded-lg bg-[#F7B718] flex items-center justify-center">
+              <UserCheck className="w-4 h-4 text-[#27272A]" />
             </div>
             <div>
               <h2 className="font-heading text-sm font-bold">
-                {user ? 'Tu Cuenta en la Nube' : 'Sincroniza tus cotizaciones'}
+                {user ? 'Mi Cuenta' : 'Accede a tu cuenta'}
               </h2>
               <p className="text-[11px] text-zinc-300">
-                Respaldo gratuito con Supabase · Opcional
+                Guarda tus cotizaciones y ábrelas en cualquier dispositivo
               </p>
             </div>
           </div>
@@ -125,11 +174,11 @@ export default function AuthModal({
               <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-emerald-900">Conectado y protegido</p>
+                  <p className="text-xs font-bold text-emerald-900">Sesión activa</p>
                   <p className="text-xs text-emerald-800 truncate">{user.email}</p>
                   {lastSyncedAt && (
                     <p className="text-[11px] text-emerald-700 mt-1">
-                      Última sincronización: {lastSyncedAt}
+                      Última actualización: {lastSyncedAt}
                     </p>
                   )}
                 </div>
@@ -146,7 +195,7 @@ export default function AuthModal({
                 ) : (
                   <CloudUpload className="w-4 h-4" />
                 )}
-                <span>{syncing ? 'Sincronizando...' : 'Sincronizar datos ahora'}</span>
+                <span>{syncing ? 'Guardando cambios...' : 'Guardar y sincronizar ahora'}</span>
               </button>
 
               <button
@@ -155,7 +204,7 @@ export default function AuthModal({
                 className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-zinc-200 hover:bg-zinc-50 text-[#27272A] text-xs font-semibold transition"
               >
                 <LogOut className="w-4 h-4 text-[#5E6064]" />
-                <span>Cerrar sesión (tus datos locales se conservan)</span>
+                <span>Cerrar sesión</span>
               </button>
             </div>
           ) : (
@@ -197,7 +246,7 @@ export default function AuthModal({
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="tu@correo.com"
+                    placeholder="correo@tuempresa.com"
                     className="w-full rounded-xl border border-zinc-200 px-3 py-2 text-xs text-[#27272A] focus:border-[#73020C] focus:ring-2 focus:ring-[#73020C]/15 focus:outline-none"
                   />
                 </div>
@@ -231,21 +280,27 @@ export default function AuthModal({
                 </button>
               </form>
 
-              <div className="relative py-1 flex items-center">
-                <div className="flex-1 border-t border-zinc-200" />
-                <span className="px-2.5 text-[10px] font-semibold uppercase text-zinc-400">o</span>
-                <div className="flex-1 border-t border-zinc-200" />
-              </div>
+              {googleEnabled && (
+                <>
+                  <div className="relative py-1 flex items-center">
+                    <div className="flex-1 border-t border-zinc-200" />
+                    <span className="px-2.5 text-[10px] font-semibold uppercase text-zinc-400">
+                      o
+                    </span>
+                    <div className="flex-1 border-t border-zinc-200" />
+                  </div>
 
-              <button
-                type="button"
-                disabled={loading}
-                onClick={handleGoogleLogin}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-50 text-[#27272A] text-xs font-semibold transition"
-              >
-                <span className="font-bold text-[#103B58]">G</span>
-                <span>Continuar con Google</span>
-              </button>
+                  <button
+                    type="button"
+                    disabled={loading}
+                    onClick={handleGoogleLogin}
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-50 text-[#27272A] text-xs font-semibold transition"
+                  >
+                    <span className="font-bold text-[#103B58]">G</span>
+                    <span>Continuar con Google</span>
+                  </button>
+                </>
+              )}
 
               {message.text && (
                 <div
@@ -262,9 +317,9 @@ export default function AuthModal({
               <p className="flex items-start gap-1.5 text-[10px] text-[#5E6064] leading-relaxed">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                 <span>
-                  Iniciar sesión es <strong>100% opcional</strong>. Tus cotizaciones siguen
-                  funcionando gratis sin cuenta; al entrar se guardan en tu nube privada con
-                  seguridad RLS para acceder desde cualquier dispositivo.
+                  El registro es <strong>opcional</strong>. Puedes crear y descargar cotizaciones
+                  sin cuenta, o iniciar sesión gratis para conservar tu historial y abrirlo desde
+                  cualquier computadora o teléfono.
                 </span>
               </p>
             </>

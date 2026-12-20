@@ -12,51 +12,54 @@ export default function TermsPage() {
         <h2 className="text-lg font-bold text-slate-900">1. Aceptación de los términos</h2>
         <p>
           Al acceder y utilizar <strong>{SITE_CONFIG.appName}</strong>, aceptas estos Términos y
-          Condiciones de uso. Si no estás de acuerdo con alguna de las disposiciones, te pedimos no
-          utilizar la plataforma.
+          Condiciones de uso. Si no estás de acuerdo con alguna de las disposiciones aquí descritas,
+          te pedimos abstenerte de utilizar la plataforma.
         </p>
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-bold text-slate-900">2. Naturaleza de la herramienta</h2>
+        <h2 className="text-lg font-bold text-slate-900">2. Naturaleza del servicio</h2>
         <p>
-          {SITE_CONFIG.appName} es una herramienta web gratuita para diseñar y exportar documentos
-          comerciales de carácter informativo (cotizaciones, presupuestos, facturas proforma y
-          recibos). <strong>No sustituye</strong> a un sistema oficial de facturación electrónica
-          certificado por la autoridad tributaria de tu país ni constituye asesoría legal o contable.
+          {SITE_CONFIG.appName} es una herramienta digital gratuita para diseñar y descargar
+          documentos comerciales informativos (cotizaciones, presupuestos, facturas proforma y
+          recibos). <strong>No sustituye</strong> a un sistema de facturación electrónica oficial
+          autorizado por la administración tributaria de tu país ni constituye asesoría fiscal o
+          contable.
         </p>
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-bold text-slate-900">3. Responsabilidad sobre los datos y respaldos</h2>
+        <h2 className="text-lg font-bold text-slate-900">
+          3. Exactitud de la información y copias de seguridad
+        </h2>
         <p>
-          El usuario es el único responsable de verificar la exactitud de los cálculos, tasas de
-          impuestos, montos, datos fiscales y términos comerciales incluidos en los documentos
-          exportados antes de enviarlos a sus clientes.
+          El usuario es responsable de revisar los montos, impuestos aplicables, datos de su empresa
+          y condiciones comerciales antes de entregar cualquier documento a sus clientes.
         </p>
         <p>
-          Al tratarse de una aplicación 100% local (Local-First), la limpieza de cookies/datos del
-          navegador o el uso de ventanas privadas puede eliminar tu historial local. Te recomendamos
-          descargar periódicamente tu archivo de <strong>Respaldo JSON</strong> para conservar tus
-          registros a salvo.
+          Si utilizas la plataforma sin iniciar sesión, recuerda que borrar los datos de navegación
+          o usar ventanas de incógnito puede limpiar el historial guardado en ese navegador. Para
+          conservar tus documentos a largo plazo, te recomendamos iniciar sesión en tu cuenta
+          gratuita o descargar periódicamente una copia de seguridad desde la sección{' '}
+          <strong>Historial</strong>.
         </p>
       </section>
 
       <section className="space-y-2">
         <h2 className="text-lg font-bold text-slate-900">4. Propiedad intelectual</h2>
         <p>
-          Todos los documentos que generes, así como los logotipos, marcas y textos que cargues, son
-          de tu exclusiva propiedad. El código fuente, diseño visual y marca de{' '}
-          {SITE_CONFIG.appName} pertenecen a sus respectivos autores.
+          Todos los documentos que generes, así como los logotipos, firmas y contenidos que subas,
+          pertenecen exclusivamente a ti o a tu empresa. El diseño, software e identidad visual de{' '}
+          {SITE_CONFIG.brandName} son propiedad de sus titulares.
         </p>
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-bold text-slate-900">5. Disponibilidad y modificaciones</h2>
+        <h2 className="text-lg font-bold text-slate-900">5. Disponibilidad y actualizaciones</h2>
         <p>
-          La herramienta se proporciona "tal cual" y "según disponibilidad", sin garantías explícitas
-          o implícitas. Podemos actualizar funcionalidades o estos términos en cualquier momento
-          para mejorar el servicio.
+          El servicio se ofrece de forma gratuita y puede recibir mejoras, nuevas funciones o
+          actualizaciones en estos términos en cualquier momento con el fin de brindar una mejor
+          experiencia a nuestros usuarios.
         </p>
       </section>
     </LegalLayout>

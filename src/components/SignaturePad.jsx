@@ -221,7 +221,7 @@ export default function SignaturePad({ design, onUpdateDesign }) {
             type="text"
             value={design.signatureName || ''}
             onChange={(e) => onUpdateDesign({ signatureName: e.target.value })}
-            placeholder="Ej. Carlos Rivera"
+            placeholder="Tu nombre y apellido"
             className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs focus:border-blue-500 focus:outline-none"
           />
         </div>
@@ -233,7 +233,7 @@ export default function SignaturePad({ design, onUpdateDesign }) {
             type="text"
             value={design.signatureRole || ''}
             onChange={(e) => onUpdateDesign({ signatureRole: e.target.value })}
-            placeholder="Ej. Director General"
+            placeholder="Tu cargo en la empresa"
             className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs focus:border-blue-500 focus:outline-none"
           />
         </div>

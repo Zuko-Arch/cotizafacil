@@ -68,13 +68,13 @@ export default function HistoryModal({
         type: 'application/json;charset=utf-8',
       })
       const dateStr = new Date().toISOString().slice(0, 10)
-      saveAs(blob, `cotizafacil_respaldo_${dateStr}.json`)
+      saveAs(blob, `bzart_cotiza_respaldo_${dateStr}.json`)
       setBackupMsg({
         type: 'success',
-        text: 'Respaldo JSON descargado con tu marca, catálogo e historial completo.',
+        text: 'Copia de seguridad descargada con los datos de tu empresa, servicios e historial.',
       })
     } catch {
-      setBackupMsg({ type: 'error', text: 'No se pudo generar el respaldo JSON.' })
+      setBackupMsg({ type: 'error', text: 'No se pudo generar la copia de seguridad.' })
     }
   }
 
@@ -94,7 +94,7 @@ export default function HistoryModal({
       } catch (err) {
         setBackupMsg({
           type: 'error',
-          text: err?.message || 'El archivo seleccionado no es un respaldo JSON válido.',
+          text: err?.message || 'El archivo seleccionado no es una copia de seguridad válida.',
         })
       }
     }
@@ -127,10 +127,10 @@ export default function HistoryModal({
         <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
           <div>
             <h2 className="font-heading text-lg font-bold text-[#27272A]">
-              Centro Local · BZart Cotiza
+              Mis Documentos y Servicios
             </h2>
             <p className="text-xs text-slate-500">
-              Historial ilimitado en IndexedDB, catálogo de servicios frecuentes y respaldo portátil.
+              Consulta tus cotizaciones guardadas, administra tus servicios frecuentes y descarga copias de seguridad.
             </p>
           </div>
           <button
@@ -147,7 +147,7 @@ export default function HistoryModal({
           {[
             { id: 'history', label: `Historial (${history.length})`, icon: History },
             { id: 'services', label: `Mis Servicios (${services.length})`, icon: Briefcase },
-            { id: 'backup', label: 'Respaldo JSON', icon: Database },
+            { id: 'backup', label: 'Copia de seguridad', icon: Database },
           ].map((tab) => {
             const Icon = tab.icon
             const active = activeTab === tab.id
@@ -354,52 +354,64 @@ export default function HistoryModal({
                 />
               </form>
 
-              <div className="space-y-2">
-                {services.map((srv) => (
-                  <div
-                    key={srv.id}
-                    className="p-3 rounded-xl border border-slate-200 bg-white flex items-center justify-between gap-3"
-                  >
-                    <div className="min-w-0">
-                      <p className="text-xs font-bold text-slate-900">{srv.description}</p>
-                      {srv.details && (
-                        <p className="text-[11px] text-slate-500 truncate">{srv.details}</p>
-                      )}
-                      <p className="text-[11px] text-slate-600 mt-0.5">
-                        {srv.unit} ·{' '}
-                        <strong>{formatMoney(srv.unitPrice, currency, showDecimals)}</strong>
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => onSaveServices(services.filter((s) => s.id !== srv.id))}
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50"
-                      title="Eliminar servicio"
+              {services.length === 0 ? (
+                <div className="py-10 text-center border-2 border-dashed border-slate-200 rounded-xl">
+                  <Briefcase className="w-8 h-8 text-slate-300 mx-auto mb-2" />
+                  <p className="text-sm font-semibold text-slate-700">
+                    Aún no tienes servicios guardados
+                  </p>
+                  <p className="text-xs text-slate-500 mt-1">
+                    Agrega arriba tus productos o servicios habituales para insertarlos con un clic en tus cotizaciones.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  {services.map((srv) => (
+                    <div
+                      key={srv.id}
+                      className="p-3 rounded-xl border border-slate-200 bg-white flex items-center justify-between gap-3"
                     >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
-                ))}
-              </div>
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-slate-900">{srv.description}</p>
+                        {srv.details && (
+                          <p className="text-[11px] text-slate-500 truncate">{srv.details}</p>
+                        )}
+                        <p className="text-[11px] text-slate-600 mt-0.5">
+                          {srv.unit} ·{' '}
+                          <strong>{formatMoney(srv.unitPrice, currency, showDecimals)}</strong>
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => onSaveServices(services.filter((s) => s.id !== srv.id))}
+                        className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50"
+                        title="Eliminar servicio"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 
-          {/* TAB 3: RESPALDO PORTÁTIL JSON */}
+          {/* TAB 3: COPIA DE SEGURIDAD */}
           {activeTab === 'backup' && (
             <div className="space-y-4">
               <div className="rounded-xl bg-[#103B58]/5 border border-[#103B58]/20 p-4 text-xs text-[#103B58] leading-relaxed">
-                <strong>Tu información te pertenece 100%.</strong> Como BZart Web guarda todo de
-                forma local en tu navegador sin servidores externos, puedes exportar un archivo{' '}
-                <code className="font-mono font-semibold">.json</code> para crear una copia de
-                seguridad o migrar tu negocio, logotipo, catálogo e historial a otro dispositivo.
+                <strong>Tus documentos siempre contigo.</strong> Puedes descargar un archivo de
+                copia de seguridad con los datos de tu empresa, logotipo, catálogo de servicios e
+                historial para guardarlo en tu equipo o restaurarlo en otro dispositivo cuando lo
+                necesites.
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-3">
-                  <h3 className="text-sm font-bold text-slate-900">Exportar respaldo completo</h3>
+                  <h3 className="text-sm font-bold text-slate-900">Descargar copia de seguridad</h3>
                   <p className="text-xs text-slate-500">
-                    Descarga un archivo <code>.json</code> con tu perfil fiscal, logotipo, firma,
-                    servicios frecuentes y las {history.length} cotizaciones guardadas.
+                    Guarda un archivo con los datos de tu empresa, logotipo, firma, servicios
+                    frecuentes y tus {history.length} documentos guardados.
                   </p>
                   <button
                     type="button"
@@ -407,15 +419,14 @@ export default function HistoryModal({
                     className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#73020C] hover:bg-[#5A0209] text-white text-xs font-semibold transition"
                   >
                     <Download className="w-4 h-4" />
-                    Descargar respaldo (.json)
+                    Descargar copia
                   </button>
                 </div>
 
                 <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-3">
-                  <h3 className="text-sm font-bold text-slate-900">Importar respaldo</h3>
+                  <h3 className="text-sm font-bold text-slate-900">Restaurar copia de seguridad</h3>
                   <p className="text-xs text-slate-500">
-                    Restaura un archivo <code>.json</code> generado previamente desde CotizaFácil en
-                    cualquier navegador o computadora.
+                    Carga un archivo de respaldo descargado anteriormente desde BZart Web — Cotiza.
                   </p>
                   <input
                     ref={importRef}
@@ -433,7 +444,7 @@ export default function HistoryModal({
                     className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-800 text-xs font-semibold transition"
                   >
                     <Upload className="w-4 h-4" />
-                    Seleccionar archivo (.json)
+                    Seleccionar archivo
                   </button>
                 </div>
               </div>

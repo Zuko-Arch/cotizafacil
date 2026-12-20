@@ -23,7 +23,7 @@ function argb(hex, fallback = '1D4ED8') {
  */
 export async function exportQuoteToExcel(quote, profile) {
   const workbook = new ExcelJS.Workbook()
-  workbook.creator = profile?.business?.name || 'CotizaFácil'
+  workbook.creator = profile?.business?.name || 'BZart Web - Cotiza'
   workbook.created = new Date()
 
   const sheet = workbook.addWorksheet(quote.folio || 'Cotizacion', {

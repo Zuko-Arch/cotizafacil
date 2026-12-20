@@ -23,15 +23,84 @@ function safeJsonParse(raw, fallback) {
   }
 }
 
+const LEGACY_DEMO_SERVICE_NAMES = new Set([
+  'Consultoría Estratégica Digital',
+  'Diseño de Identidad Visual (Logo + Manual)',
+  'Soporte Técnico y Mantenimiento Web',
+])
+
+const LEGACY_DEMO_STRINGS = new Set([
+  'Estudio Creativo Nova',
+  '0614-290392-104-8',
+  'contacto@estudionova.com',
+  '+503 7000-0000',
+  'www.estudionova.com',
+  'Av. Principal #245, Oficina 4B',
+  'Dirección Comercial',
+  'Representante Autorizado',
+  'Banco Nacional · Cuenta Corriente #0012-3456-7890 · Titular: Estudio Creativo Nova',
+  '50% de anticipo al aprobar la cotización y 50% contra entrega final.',
+  '10 días hábiles a partir de la recepción del anticipo y materiales.',
+  'Precios expresados en la moneda indicada. Cualquier alcance adicional fuera de lo detallado se cotizará por separado.',
+])
+
+function cleanLegacyDemoString(val) {
+  if (typeof val !== 'string') return ''
+  return LEGACY_DEMO_STRINGS.has(val.trim()) ? '' : val
+}
+
 export function loadProfile() {
   const saved = safeJsonParse(localStorage.getItem(KEYS.PROFILE), null)
   if (!saved) return DEFAULT_BRAND_PROFILE
-  return {
+
+  const rawBiz = saved.business || {}
+  const rawDesign = saved.design || {}
+  const hadLegacyDemo =
+    LEGACY_DEMO_STRINGS.has((rawBiz.name || '').trim()) ||
+    LEGACY_DEMO_STRINGS.has((rawBiz.email || '').trim()) ||
+    LEGACY_DEMO_STRINGS.has((saved.bankInfo || '').trim())
+
+  const merged = {
     ...DEFAULT_BRAND_PROFILE,
     ...saved,
-    business: { ...DEFAULT_BRAND_PROFILE.business, ...(saved.business || {}) },
-    design: { ...DEFAULT_BRAND_PROFILE.design, ...(saved.design || {}) },
+    bankInfo: cleanLegacyDemoString(saved.bankInfo),
+    paymentTerms: hadLegacyDemo
+      ? cleanLegacyDemoString(saved.paymentTerms)
+      : (saved.paymentTerms ?? ''),
+    deliveryTime: hadLegacyDemo
+      ? cleanLegacyDemoString(saved.deliveryTime)
+      : (saved.deliveryTime ?? ''),
+    notes: hadLegacyDemo ? cleanLegacyDemoString(saved.notes) : (saved.notes ?? ''),
+    business: {
+      ...DEFAULT_BRAND_PROFILE.business,
+      ...rawBiz,
+      taxIdLabel:
+        hadLegacyDemo && rawBiz.taxIdLabel === 'NIT / RFC'
+          ? 'ID Fiscal'
+          : (rawBiz.taxIdLabel || 'ID Fiscal'),
+      name: cleanLegacyDemoString(rawBiz.name),
+      taxId: cleanLegacyDemoString(rawBiz.taxId),
+      email: cleanLegacyDemoString(rawBiz.email),
+      phone: cleanLegacyDemoString(rawBiz.phone),
+      website: cleanLegacyDemoString(rawBiz.website),
+      address: cleanLegacyDemoString(rawBiz.address),
+    },
+    design: {
+      ...DEFAULT_BRAND_PROFILE.design,
+      ...rawDesign,
+      signatureName: hadLegacyDemo
+        ? cleanLegacyDemoString(rawDesign.signatureName)
+        : (rawDesign.signatureName ?? ''),
+      signatureRole: hadLegacyDemo
+        ? cleanLegacyDemoString(rawDesign.signatureRole)
+        : (rawDesign.signatureRole ?? ''),
+    },
   }
+
+  if (hadLegacyDemo) {
+    saveProfile(merged)
+  }
+  return merged
 }
 
 export function saveProfile(profile) {
@@ -42,8 +111,32 @@ export function saveProfile(profile) {
   }
 }
 
+function isLegacyDemoQuote(q) {
+  return (
+    q?.client?.name === 'Comercial Horizonte S.A.' &&
+    q?.projectTitle === 'Diseño y Desarrollo de Sitio Web Corporativo'
+  )
+}
+
 export function loadDraft() {
-  return safeJsonParse(localStorage.getItem(KEYS.DRAFT), null)
+  const draft = safeJsonParse(localStorage.getItem(KEYS.DRAFT), null)
+  if (!draft) return null
+
+  const isLegacyDemoDraft =
+    isLegacyDemoQuote(draft) ||
+    draft.client?.name === 'Comercial Horizonte S.A.' ||
+    draft.client?.email === 'lmendez@horizonte.com' ||
+    draft.projectTitle === 'Diseño y Desarrollo de Sitio Web Corporativo'
+
+  if (isLegacyDemoDraft) {
+    try {
+      localStorage.removeItem(KEYS.DRAFT)
+    } catch {
+      // Ignorar
+    }
+    return null
+  }
+  return draft
 }
 
 export function saveDraft(quote) {
@@ -56,7 +149,18 @@ export function saveDraft(quote) {
 
 export function loadServices() {
   const saved = safeJsonParse(localStorage.getItem(KEYS.SERVICES), null)
-  return Array.isArray(saved) ? saved : DEFAULT_SERVICES_CATALOG
+  if (!Array.isArray(saved)) return DEFAULT_SERVICES_CATALOG
+  const cleaned = saved.filter(
+    (s) =>
+      !(
+        ['srv_1', 'srv_2', 'srv_3'].includes(s?.id) &&
+        LEGACY_DEMO_SERVICE_NAMES.has((s?.description || '').trim())
+      )
+  )
+  if (cleaned.length !== saved.length) {
+    saveServices(cleaned)
+  }
+  return cleaned
 }
 
 export function saveServices(services) {
@@ -69,7 +173,14 @@ export function saveServices(services) {
 
 export function loadClients() {
   const saved = safeJsonParse(localStorage.getItem(KEYS.CLIENTS), null)
-  return Array.isArray(saved) ? saved : []
+  if (!Array.isArray(saved)) return []
+  const cleaned = saved.filter(
+    (c) => c?.name !== 'Comercial Horizonte S.A.' && c?.email !== 'lmendez@horizonte.com'
+  )
+  if (cleaned.length !== saved.length) {
+    saveClients(cleaned)
+  }
+  return cleaned
 }
 
 export function saveClients(clients) {
@@ -134,23 +245,34 @@ function openQuotesDb() {
 export async function getAllQuotesFromHistory() {
   try {
     const db = await openQuotesDb()
-    return await new Promise((resolve, reject) => {
+    const rawList = await new Promise((resolve, reject) => {
       const tx = db.transaction(QUOTES_STORE, 'readonly')
       const store = tx.objectStore(QUOTES_STORE)
       const req = store.getAll()
-      req.onsuccess = () => {
-        const list = (req.result || []).sort(
-          (a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0)
-        )
-        resolve(list)
-      }
+      req.onsuccess = () => resolve(req.result || [])
       req.onerror = () => reject(req.error)
     })
+
+    const demoEntries = rawList.filter((q) => isLegacyDemoQuote(q))
+    if (demoEntries.length > 0) {
+      await Promise.all(demoEntries.map((q) => deleteQuoteFromHistory(q.id).catch(() => {})))
+    }
+
+    return rawList
+      .filter((q) => !isLegacyDemoQuote(q))
+      .sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0))
   } catch {
     const fallback = safeJsonParse(localStorage.getItem(KEYS.HISTORY_FALLBACK), [])
-    return Array.isArray(fallback)
-      ? fallback.sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0))
-      : []
+    if (!Array.isArray(fallback)) return []
+    const cleaned = fallback.filter((q) => !isLegacyDemoQuote(q))
+    if (cleaned.length !== fallback.length) {
+      try {
+        localStorage.setItem(KEYS.HISTORY_FALLBACK, JSON.stringify(cleaned))
+      } catch {
+        // Ignorar
+      }
+    }
+    return cleaned.sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0))
   }
 }
 
@@ -217,7 +339,7 @@ export async function replaceAllHistory(quotes) {
 export async function buildBackupJson() {
   const history = await getAllQuotesFromHistory()
   return {
-    app: 'CotizaFácil',
+    app: 'BZart Cotiza',
     version: '2.0',
     exportedAt: new Date().toISOString(),
     profile: loadProfile(),
@@ -232,8 +354,8 @@ export async function buildBackupJson() {
  * Restaura un respaldo JSON exportado previamente.
  */
 export async function importBackupJson(parsed) {
-  if (!parsed || parsed.app !== 'CotizaFácil') {
-    throw new Error('El archivo no corresponde a un respaldo válido de CotizaFácil.')
+  if (!parsed || !['BZart Cotiza', 'CotizaFácil'].includes(parsed.app)) {
+    throw new Error('El archivo seleccionado no corresponde a una copia de seguridad válida.')
   }
   if (parsed.profile) saveProfile(parsed.profile)
   if (Array.isArray(parsed.services)) saveServices(parsed.services)

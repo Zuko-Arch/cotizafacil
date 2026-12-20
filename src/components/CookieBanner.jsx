@@ -30,9 +30,8 @@ export default function CookieBanner() {
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
             </p>
             <p className="mt-0.5">
-              Tus cotizaciones se guardan <strong>solo en tu navegador</strong> y nunca salen de tu
-              dispositivo. Usamos cookies propias y de terceros (como Google AdSense) para mantener
-              esta herramienta 100% gratuita. Lee nuestra{' '}
+              Utilizamos cookies esenciales para el funcionamiento del sitio y cookies publicitarias
+              para mantener esta herramienta gratuita para todos. Consulta nuestra{' '}
               <Link to="/privacidad" className="text-[#73020C] font-semibold hover:underline">
                 Política de Privacidad
               </Link>

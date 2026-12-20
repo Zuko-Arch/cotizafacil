@@ -440,19 +440,19 @@ export default function EditorPanel({
         domId="sec-business"
         id="business"
         title="Mi Negocio (Emisor)"
-        subtitle={profile.business.name || 'Auto-guardado localmente'}
+        subtitle={profile.business.name || 'Datos de tu empresa o marca'}
         icon={Building2}
         isOpen={openSections.business}
         onToggle={toggleSection}
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="sm:col-span-2">
-            <label className={labelCls}>Nombre comercial o profesional</label>
+            <label className={labelCls}>Nombre de tu empresa o negocio</label>
             <input
               type="text"
               value={profile.business.name}
               onChange={(e) => onUpdateBusiness({ name: e.target.value })}
-              placeholder="Ej. Estudio Creativo Nova"
+              placeholder="Nombre de tu empresa"
               className={inputCls}
             />
           </div>
@@ -474,7 +474,7 @@ export default function EditorPanel({
               type="text"
               value={profile.business.taxId}
               onChange={(e) => onUpdateBusiness({ taxId: e.target.value })}
-              placeholder="Ej. 0614-290392-104-8"
+              placeholder="Número de identificación fiscal"
               className={`${inputCls} font-mono-num`}
             />
           </div>
@@ -485,7 +485,7 @@ export default function EditorPanel({
               type="email"
               value={profile.business.email}
               onChange={(e) => onUpdateBusiness({ email: e.target.value })}
-              placeholder="contacto@negocio.com"
+              placeholder="correo@tuempresa.com"
               className={inputCls}
             />
           </div>
@@ -496,7 +496,7 @@ export default function EditorPanel({
               type="text"
               value={profile.business.phone}
               onChange={(e) => onUpdateBusiness({ phone: e.target.value })}
-              placeholder="+503 7000-0000"
+              placeholder="Teléfono de contacto"
               className={inputCls}
             />
           </div>
@@ -507,7 +507,7 @@ export default function EditorPanel({
               type="text"
               value={profile.business.website}
               onChange={(e) => onUpdateBusiness({ website: e.target.value })}
-              placeholder="www.minegocio.com"
+              placeholder="www.tuempresa.com"
               className={inputCls}
             />
           </div>
@@ -518,7 +518,7 @@ export default function EditorPanel({
               type="text"
               value={profile.business.address}
               onChange={(e) => onUpdateBusiness({ address: e.target.value })}
-              placeholder="Ciudad, calle y oficina"
+              placeholder="Dirección de tu empresa"
               className={inputCls}
             />
           </div>
@@ -542,7 +542,7 @@ export default function EditorPanel({
               type="text"
               value={quote.projectTitle}
               onChange={(e) => onUpdateQuote({ projectTitle: e.target.value })}
-              placeholder="Ej. Rediseño de tienda online y catálogo"
+              placeholder="Título o asunto de la cotización"
               className={inputCls}
             />
           </div>
@@ -631,7 +631,7 @@ export default function EditorPanel({
               onChange={(e) =>
                 onUpdateQuote({ client: { ...quote.client, name: e.target.value } })
               }
-              placeholder="Ej. Comercial Horizonte S.A."
+              placeholder="Nombre del cliente o empresa"
               className={inputCls}
             />
           </div>
@@ -644,7 +644,7 @@ export default function EditorPanel({
               onChange={(e) =>
                 onUpdateQuote({ client: { ...quote.client, contactPerson: e.target.value } })
               }
-              placeholder="Ej. Ing. Laura Méndez"
+              placeholder="Nombre de la persona de contacto"
               className={inputCls}
             />
           </div>
@@ -670,7 +670,7 @@ export default function EditorPanel({
               onChange={(e) =>
                 onUpdateQuote({ client: { ...quote.client, phone: e.target.value } })
               }
-              placeholder="+503 7123-4567"
+              placeholder="Teléfono del cliente"
               className={inputCls}
             />
           </div>
@@ -683,7 +683,7 @@ export default function EditorPanel({
               onChange={(e) =>
                 onUpdateQuote({ client: { ...quote.client, email: e.target.value } })
               }
-              placeholder="cliente@empresa.com"
+              placeholder="correo@cliente.com"
               className={inputCls}
             />
           </div>
@@ -696,7 +696,7 @@ export default function EditorPanel({
               onChange={(e) =>
                 onUpdateQuote({ client: { ...quote.client, address: e.target.value } })
               }
-              placeholder="Dirección opcional"
+              placeholder="Dirección del cliente (opcional)"
               className={inputCls}
             />
           </div>
@@ -707,7 +707,7 @@ export default function EditorPanel({
           onClick={() => {
             if (!quote.client?.name?.trim()) return
             onSaveClientToDirectory(quote.client)
-            flashNotice(`Cliente "${quote.client.name}" guardado en tu directorio local.`)
+            flashNotice(`Cliente "${quote.client.name}" guardado en tus clientes frecuentes.`)
           }}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#73020C] hover:text-[#5A0209]"
         >
@@ -1150,6 +1150,7 @@ export default function EditorPanel({
                 rows={2}
                 value={quote.paymentTerms}
                 onChange={(e) => onUpdateQuote({ paymentTerms: e.target.value })}
+                placeholder="Condiciones de pago (anticipo, plazos o formas de pago)"
                 className={`${inputCls} mt-2`}
               />
             )}
@@ -1166,6 +1167,7 @@ export default function EditorPanel({
                 rows={2}
                 value={quote.deliveryTime}
                 onChange={(e) => onUpdateQuote({ deliveryTime: e.target.value })}
+                placeholder="Tiempo estimado de entrega"
                 className={`${inputCls} mt-2`}
               />
             )}
@@ -1182,6 +1184,7 @@ export default function EditorPanel({
                 rows={2}
                 value={quote.bankInfo}
                 onChange={(e) => onUpdateQuote({ bankInfo: e.target.value })}
+                placeholder="Banco, tipo de cuenta, número de cuenta y titular"
                 className={`${inputCls} mt-2`}
               />
             )}
@@ -1198,6 +1201,7 @@ export default function EditorPanel({
                 rows={2}
                 value={quote.notes}
                 onChange={(e) => onUpdateQuote({ notes: e.target.value })}
+                placeholder="Notas, garantías o alcances adicionales"
                 className={`${inputCls} mt-2`}
               />
             )}

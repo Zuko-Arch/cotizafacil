@@ -11,16 +11,15 @@ export default function AboutPage() {
     >
       <section className="space-y-3">
         <p>
-          <strong>{SITE_CONFIG.brandName}</strong> es un proyecto nacido con la misión de impulsar
-          a emprendedores, freelancers y pequeños negocios mediante herramientas digitales gratuitas,
-          modernas y profesionales, comenzando por <strong>{SITE_CONFIG.appName}</strong>.
+          <strong>{SITE_CONFIG.brandName}</strong> nace con la misión de impulsar a emprendedores,
+          freelancers y negocios mediante herramientas digitales gratuitas, intuitivas y con acabado
+          profesional, comenzando con <strong>{SITE_CONFIG.appName}</strong>.
         </p>
         <p>
-          Muchas herramientas en línea limitan la cantidad de documentos gratuitos al mes, exigen
-          crear cuentas o bloquean formatos editables como Word y Excel detrás de muros de pago.
-          Nosotros construimos una alternativa moderna que corre directamente en tu navegador, con
-          costo de servidor mínimo y sostenida únicamente con anuncios respetuosos que jamás
-          interfieren con tu trabajo.
+          Sabemos que muchas plataformas limitan la cantidad de cotizaciones mensuales, agregan
+          marcas de agua o restringen la descarga en formatos editables como Word y Excel a planes de
+          pago. Nuestro objetivo es ofrecerte una experiencia completa, ágil y sin barreras para que
+          presentes propuestas comerciales a la altura de tu marca.
         </p>
       </section>
 
@@ -28,18 +27,18 @@ export default function AboutPage() {
         {[
           {
             icon: Zap,
-            title: 'Rápido y sin registro',
-            desc: 'Abre la página, sube tu logo y exporta tu cotización en menos de dos minutos.',
+            title: 'Rápido y práctico',
+            desc: 'Sube tu logotipo, completa tus conceptos y descarga tu documento en minutos.',
           },
           {
             icon: ShieldCheck,
-            title: 'Privacidad por diseño',
-            desc: 'Tus clientes, tarifas y márgenes jamás se envían a bases de datos de terceros.',
+            title: 'Privacidad comercial',
+            desc: 'Tus tarifas, clientes y propuestas permanecen bajo tu control en todo momento.',
           },
           {
             icon: HeartHandshake,
             title: 'Gratis e ilimitado',
-            desc: 'PDF sin marcas de agua, Word editable y Excel con fórmulas reales sin topes.',
+            desc: 'PDF sin marcas de agua, Word editable y Excel con fórmulas sin límites mensuales.',
           },
         ].map((item) => {
           const Icon = item.icon
@@ -59,12 +58,12 @@ export default function AboutPage() {
       </div>
 
       <section className="space-y-2 pt-2">
-        <h2 className="text-lg font-bold text-slate-900">¿Por qué elegimos el enfoque Local-First?</h2>
+        <h2 className="text-lg font-bold text-slate-900">¿Qué puedes hacer con BZart Web — Cotiza?</h2>
         <ul className="space-y-2 text-slate-600">
           {[
-            'Funciona con velocidad instantánea al editar y previsualizar en tiempo real.',
-            'Protege tus secretos comerciales porque ningún tercero analiza tus precios ni clientes.',
-            'Te permite llevar tu historial completo a cualquier equipo con un respaldo portátil .json.',
+            'Personalizar automáticamente los colores de tu documento a partir de tu logotipo.',
+            'Alternar en un clic entre Cotización, Presupuesto, Factura Proforma y Recibo.',
+            'Iniciar sesión gratis cuando quieras para acceder a tu historial desde cualquier dispositivo.',
           ].map((point, idx) => (
             <li key={idx} className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />

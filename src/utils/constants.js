@@ -122,13 +122,13 @@ export function createItem(overrides = {}) {
 
 export const DEFAULT_BRAND_PROFILE = {
   business: {
-    name: 'Estudio Creativo Nova',
-    taxIdLabel: 'NIT / RFC',
-    taxId: '0614-290392-104-8',
-    email: 'contacto@estudionova.com',
-    phone: '+503 7000-0000',
-    website: 'www.estudionova.com',
-    address: 'Av. Principal #245, Oficina 4B',
+    name: '',
+    taxIdLabel: 'ID Fiscal',
+    taxId: '',
+    email: '',
+    phone: '',
+    website: '',
+    address: '',
   },
   design: {
     template: 'modern',
@@ -138,96 +138,26 @@ export const DEFAULT_BRAND_PROFILE = {
     showDecimals: true,
     primaryColor: '#27272A',
     secondaryColor: '#73020C',
-    logoBgColor: '#FFFFFF', // Fondo de la zona del logotipo/cabecera (hoja siempre blanca imprimible)
-    logoTone: 'none', // 'none' | 'light' | 'dark' | 'color'
-    logoExtractedPalette: [], // Hasta 5 colores extraídos del logo
+    logoBgColor: '#FFFFFF',
+    logoTone: 'none',
+    logoExtractedPalette: [],
     logoExtractedPrimary: null,
     logoExtractedSecondary: null,
     logoExtractedBg: null,
     logoRecommendation: '',
     logoDataUrl: '',
     signatureDataUrl: '',
-    signatureName: 'Dirección Comercial',
-    signatureRole: 'Representante Autorizado',
+    signatureName: '',
+    signatureRole: '',
   },
-  bankInfo: 'Banco Nacional · Cuenta Corriente #0012-3456-7890 · Titular: Estudio Creativo Nova',
-  paymentTerms: '50% de anticipo al aprobar la cotización y 50% contra entrega final.',
-  deliveryTime: '10 días hábiles a partir de la recepción del anticipo y materiales.',
-  notes: 'Precios expresados en la moneda indicada. Cualquier alcance adicional fuera de lo detallado se cotizará por separado.',
+  bankInfo: '',
+  paymentTerms: '',
+  deliveryTime: '',
+  notes: '',
 }
 
 export function createSampleQuote(profile = DEFAULT_BRAND_PROFILE, folioNumber = 1) {
-  const padded = String(folioNumber).padStart(3, '0')
-  return {
-    id: `quote_${Date.now()}`,
-    documentType: 'COTIZACIÓN',
-    status: 'borrador',
-    folio: `COT-${padded}`,
-    date: formatTodayISO(),
-    validityDays: 15,
-    projectTitle: 'Diseño y Desarrollo de Sitio Web Corporativo',
-    unitColumnLabel: 'Unidad',
-    client: {
-      name: 'Comercial Horizonte S.A.',
-      contactPerson: 'Ing. Laura Méndez',
-      taxId: '0614-180588-102-3',
-      email: 'lmendez@horizonte.com',
-      phone: '+503 7123-4567',
-      address: 'Boulevard Los Próceres #1020',
-    },
-    items: [
-      createItem({
-        description: 'Diseño UI/UX y Arquitectura de Información',
-        details: 'Wireframes interactivos, diseño responsivo para móvil y escritorio alineado a marca.',
-        unit: 'Paquete',
-        quantity: 1,
-        unitPrice: 450,
-        discountPercent: 0,
-        taxRate: 13,
-        isOptional: false,
-      }),
-      createItem({
-        description: 'Desarrollo Web Frontend y Optimización SEO',
-        details: 'Implementación rápida, formulario de contacto, integración WhatsApp y analítica.',
-        unit: 'Horas',
-        quantity: 20,
-        unitPrice: 35,
-        discountPercent: 5,
-        taxRate: 13,
-        isOptional: false,
-      }),
-      createItem({
-        description: 'Mantenimiento Mensual y Copias de Seguridad (Opcional)',
-        details: 'Actualizaciones preventivas, monitoreo de disponibilidad y soporte prioritario.',
-        unit: 'Meses',
-        quantity: 1,
-        unitPrice: 95,
-        discountPercent: 0,
-        taxRate: 13,
-        isOptional: true,
-      }),
-    ],
-    taxMode: 'global', // 'global' | 'item' | 'none'
-    globalTaxName: 'IVA',
-    globalTaxRate: 13,
-    globalDiscountType: 'percent', // 'percent' | 'fixed'
-    globalDiscountValue: 0,
-    shippingAmount: 0,
-    paymentTerms: profile.paymentTerms,
-    deliveryTime: profile.deliveryTime,
-    bankInfo: profile.bankInfo,
-    notes: profile.notes,
-    toggles: {
-      showGlobalDiscount: false,
-      showShipping: false,
-      showPaymentTerms: true,
-      showDeliveryTime: true,
-      showBankInfo: true,
-      showNotes: true,
-      showSignature: true,
-    },
-    updatedAt: new Date().toISOString(),
-  }
+  return createBlankQuote(profile, folioNumber, 'COTIZACIÓN')
 }
 
 export function createBlankQuote(profile = DEFAULT_BRAND_PROFILE, folioNumber = 1, documentType = 'COTIZACIÓN') {
@@ -252,7 +182,8 @@ export function createBlankQuote(profile = DEFAULT_BRAND_PROFILE, folioNumber = 
     },
     items: [
       createItem({
-        description: 'Servicio o producto principal',
+        description: '',
+        details: '',
         unit: 'Unidad',
         quantity: 1,
         unitPrice: 0,
@@ -267,10 +198,10 @@ export function createBlankQuote(profile = DEFAULT_BRAND_PROFILE, folioNumber = 
     globalDiscountType: 'percent',
     globalDiscountValue: 0,
     shippingAmount: 0,
-    paymentTerms: profile.paymentTerms,
-    deliveryTime: profile.deliveryTime,
-    bankInfo: profile.bankInfo,
-    notes: profile.notes,
+    paymentTerms: profile.paymentTerms || '',
+    deliveryTime: profile.deliveryTime || '',
+    bankInfo: profile.bankInfo || '',
+    notes: profile.notes || '',
     toggles: {
       showGlobalDiscount: false,
       showShipping: false,
@@ -284,29 +215,4 @@ export function createBlankQuote(profile = DEFAULT_BRAND_PROFILE, folioNumber = 
   }
 }
 
-export const DEFAULT_SERVICES_CATALOG = [
-  {
-    id: 'srv_1',
-    description: 'Consultoría Estratégica Digital',
-    details: 'Diagnóstico comercial y plan de acción de 90 días.',
-    unit: 'Horas',
-    unitPrice: 50,
-    taxRate: 13,
-  },
-  {
-    id: 'srv_2',
-    description: 'Diseño de Identidad Visual (Logo + Manual)',
-    details: '3 propuestas de logotipo, paleta de colores y manual de uso.',
-    unit: 'Paquete',
-    unitPrice: 380,
-    taxRate: 13,
-  },
-  {
-    id: 'srv_3',
-    description: 'Soporte Técnico y Mantenimiento Web',
-    details: 'Respaldos semanales, actualización de dependencias y monitoreo.',
-    unit: 'Meses',
-    unitPrice: 95,
-    taxRate: 13,
-  },
-]
+export const DEFAULT_SERVICES_CATALOG = []

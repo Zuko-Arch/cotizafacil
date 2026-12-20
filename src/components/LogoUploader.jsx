@@ -136,7 +136,7 @@ export default function LogoUploader({ design, onUpdateDesign }) {
                 <p className="text-xs font-semibold text-[#27272A] flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-[#73020C] shrink-0" />
                   <span className="truncate">
-                    {extracting ? 'Analizando colores del logo...' : 'Logo guardado localmente'}
+                    {extracting ? 'Analizando colores del logo...' : 'Logotipo cargado'}
                   </span>
                 </p>
                 <p className="text-[11px] text-[#5E6064] mt-0.5">
@@ -386,7 +386,7 @@ export default function LogoUploader({ design, onUpdateDesign }) {
             color: primaryContrast,
           }}
         >
-          <span>Contraste automático WCAG</span>
+          <span>Contraste automático de lectura</span>
           <span className="font-mono text-[10px] opacity-90">
             Texto: {primaryContrast === '#FFFFFF' ? 'Blanco (#FFF)' : 'Carbón (#1E293B)'}
           </span>
