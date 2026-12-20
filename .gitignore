@@ -25,3 +25,8 @@ dist-ssr
 
 # Archivos fuente pesados de diseño
 *.ai
+
+# Variables de entorno locales
+.env
+.env.local
+.env.*.local

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import {
   Check,
   ChevronDown,
+  Cloud,
   Download,
   Edit3,
   Eye,
@@ -13,10 +14,12 @@ import {
   MessageCircle,
   Printer,
   Save,
+  User,
   ZoomIn,
   ZoomOut,
 } from 'lucide-react'
 import AdSlot from '../components/AdSlot'
+import AuthModal from '../components/AuthModal'
 import BzartBrandMark from '../components/BzartBrandMark'
 import DownloadSuccessModal from '../components/DownloadSuccessModal'
 import EditorialSection from '../components/EditorialSection'
@@ -33,6 +36,13 @@ import {
 } from '../utils/constants'
 import { SITE_CONFIG } from '../utils/siteConfig'
 import {
+  deleteQuoteFromCloud,
+  pullUserCloudData,
+  pushAllLocalDataToCloud,
+  pushQuoteToCloud,
+} from '../utils/cloudSync'
+import { isSupabaseConfigured, supabase } from '../utils/supabaseClient'
+import {
   bumpFolioCounter,
   deleteQuoteFromHistory,
   getAllQuotesFromHistory,
@@ -41,6 +51,7 @@ import {
   loadDraft,
   loadProfile,
   loadServices,
+  replaceAllHistory,
   saveClients,
   saveDraft,
   saveProfile,
@@ -73,6 +84,10 @@ export default function HomePage() {
   const [exporting, setExporting] = useState('') // '' | 'pdf' | 'docx' | 'xlsx'
   const [exportMenuOpen, setExportMenuOpen] = useState(false)
   const [historyOpen, setHistoryOpen] = useState(false)
+  const [authOpen, setAuthOpen] = useState(false)
+  const [user, setUser] = useState(null)
+  const [syncing, setSyncing] = useState(false)
+  const [lastSyncedAt, setLastSyncedAt] = useState('')
   const [downloadModal, setDownloadModal] = useState({ open: false, info: null })
   const [toast, setToast] = useState('')
 
@@ -88,6 +103,78 @@ export default function HomePage() {
   // Cargar historial desde IndexedDB al iniciar
   useEffect(() => {
     getAllQuotesFromHistory().then(setHistory).catch(() => {})
+  }, [])
+
+  // Sincronización con Supabase Auth (si está configurado)
+  useEffect(() => {
+    if (!isSupabaseConfigured || !supabase) return
+    let active = true
+
+    const syncAfterLogin = async (signedInUser) => {
+      if (!signedInUser) return
+      setSyncing(true)
+      try {
+        const cloud = await pullUserCloudData(signedInUser.id)
+        const hasCloudData =
+          Boolean(cloud?.profile) ||
+          (cloud?.history?.length || 0) > 0 ||
+          (cloud?.clients?.length || 0) > 0
+
+        if (hasCloudData && active) {
+          if (cloud.profile) {
+            setProfile(cloud.profile)
+            saveProfile(cloud.profile)
+          }
+          if (Array.isArray(cloud.services) && cloud.services.length > 0) {
+            setServices(cloud.services)
+            saveServices(cloud.services)
+          }
+          if (Array.isArray(cloud.clients) && cloud.clients.length > 0) {
+            setClients(cloud.clients)
+            saveClients(cloud.clients)
+          }
+          if (Array.isArray(cloud.history) && cloud.history.length > 0) {
+            await replaceAllHistory(cloud.history)
+            setHistory(cloud.history)
+          }
+        } else if (active) {
+          const localHistory = await getAllQuotesFromHistory()
+          await pushAllLocalDataToCloud(signedInUser.id, {
+            profile: loadProfile(),
+            folioCounter: getNextFolioCounter(),
+            history: localHistory,
+            services: loadServices(),
+            clients: loadClients(),
+          })
+        }
+        if (active) {
+          setLastSyncedAt(new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }))
+        }
+      } catch {
+        // Silencioso si no hay conexión momentánea
+      } finally {
+        if (active) setSyncing(false)
+      }
+    }
+
+    supabase.auth.getSession().then(({ data }) => {
+      const currentUser = data?.session?.user || null
+      if (active) setUser(currentUser)
+      if (currentUser) syncAfterLogin(currentUser)
+    })
+
+    const { data: authListener } = supabase.auth.onAuthStateChange((event, session) => {
+      const nextUser = session?.user || null
+      if (active) setUser(nextUser)
+      if (event === 'SIGNED_IN' && nextUser) {
+        syncAfterLogin(nextUser)
+      }
+    })
+
+    return () => {
+      active = false
+      authListener?.subscription?.unsubscribe()
+    }
   }, [])
 
   // Auto-guardar perfil y borrador en localStorage
@@ -190,10 +277,55 @@ export default function HomePage() {
   }
 
   const persistCurrentToHistory = async (silent = false) => {
-    await saveQuoteToHistory(quote)
+    const saved = await saveQuoteToHistory(quote)
     const updated = await getAllQuotesFromHistory()
     setHistory(updated)
-    if (!silent) showToast(`Guardado en historial (${quote.folio})`)
+    if (user?.id) {
+      pushQuoteToCloud(user.id, saved)
+        .then(() =>
+          setLastSyncedAt(
+            new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })
+          )
+        )
+        .catch(() => {})
+    }
+    if (!silent) {
+      showToast(
+        user?.id
+          ? `Guardado en historial y nube (${quote.folio})`
+          : `Guardado en historial (${quote.folio})`
+      )
+    }
+  }
+
+  const handleManualCloudSync = async () => {
+    if (!user?.id) return
+    setSyncing(true)
+    try {
+      const localHistory = await getAllQuotesFromHistory()
+      await pushAllLocalDataToCloud(user.id, {
+        profile,
+        folioCounter: getNextFolioCounter(),
+        history: localHistory,
+        services,
+        clients,
+      })
+      setLastSyncedAt(new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }))
+      showToast('Datos sincronizados correctamente en la nube.')
+    } catch {
+      showToast('No se pudo sincronizar con la nube. Revisa tu conexión.')
+    } finally {
+      setSyncing(false)
+    }
+  }
+
+  const handleSignOut = async () => {
+    if (!supabase) return
+    await supabase.auth.signOut()
+    setUser(null)
+    setLastSyncedAt('')
+    setAuthOpen(false)
+    showToast('Sesión cerrada. Tus datos locales siguen seguros.')
   }
 
   const handleNewBlankQuote = async () => {
@@ -338,6 +470,9 @@ export default function HomePage() {
   const handleDeleteHistoryQuote = async (quoteId) => {
     await deleteQuoteFromHistory(quoteId)
     setHistory((prev) => prev.filter((q) => q.id !== quoteId))
+    if (user?.id) {
+      deleteQuoteFromCloud(user.id, quoteId).catch(() => {})
+    }
   }
 
   return (
@@ -412,6 +547,24 @@ export default function HomePage() {
             >
               <FilePlus className="w-3.5 h-3.5 text-[#5E6064]" />
               <span>Nueva</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setAuthOpen(true)}
+              title={user ? `Conectado como ${user.email}` : 'Iniciar sesión para guardar en la nube'}
+              className={`inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                user
+                  ? 'bg-emerald-50 border-emerald-200 text-emerald-800 hover:bg-emerald-100'
+                  : 'bg-white border-zinc-200 text-[#27272A] hover:bg-zinc-50'
+              }`}
+            >
+              {user ? (
+                <Cloud className="w-3.5 h-3.5 text-emerald-600" />
+              ) : (
+                <User className="w-3.5 h-3.5 text-[#5E6064]" />
+              )}
+              <span className="hidden lg:inline">{user ? 'Nube activa' : 'Entrar'}</span>
             </button>
 
             <button
@@ -844,6 +997,16 @@ export default function HomePage() {
         exportInfo={downloadModal.info}
         onCopyWhatsApp={handleCopyWhatsApp}
         onOpenWhatsApp={handleOpenWhatsApp}
+      />
+
+      <AuthModal
+        isOpen={authOpen}
+        onClose={() => setAuthOpen(false)}
+        user={user}
+        syncing={syncing}
+        lastSyncedAt={lastSyncedAt}
+        onManualSync={handleManualCloudSync}
+        onSignOut={handleSignOut}
       />
     </div>
   )
