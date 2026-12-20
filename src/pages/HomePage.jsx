@@ -11,10 +11,8 @@ import {
   History,
   Loader2,
   MessageCircle,
-  Moon,
   Printer,
   Save,
-  Sun,
   ZoomIn,
   ZoomOut,
 } from 'lucide-react'
@@ -699,32 +697,6 @@ export default function HomePage() {
                   A4
                 </button>
               </div>
-
-              {/* Toggle rápido Claro / Oscuro del documento */}
-              <button
-                type="button"
-                onClick={() =>
-                  handleUpdateDesign({
-                    surfaceMode: profile.design.surfaceMode === 'dark' ? 'light' : 'dark',
-                  })
-                }
-                title={
-                  profile.design.surfaceMode === 'dark'
-                    ? 'Cambiar hoja a fondo claro'
-                    : 'Cambiar hoja a fondo oscuro'
-                }
-                className={`p-1.5 rounded-lg transition-colors ${
-                  profile.design.surfaceMode === 'dark'
-                    ? 'bg-[#27272A] text-[#F7B718]'
-                    : 'bg-zinc-100/90 text-[#5E6064] hover:text-[#27272A]'
-                }`}
-              >
-                {profile.design.surfaceMode === 'dark' ? (
-                  <Moon className="w-3.5 h-3.5" />
-                ) : (
-                  <Sun className="w-3.5 h-3.5" />
-                )}
-              </button>
 
               {/* Controles de Zoom */}
               <div className="flex items-center gap-0.5 bg-zinc-100/90 px-1.5 py-0.5 rounded-lg text-[11px] font-mono-num font-semibold text-[#27272A]">

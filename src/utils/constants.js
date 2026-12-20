@@ -138,11 +138,13 @@ export const DEFAULT_BRAND_PROFILE = {
     showDecimals: true,
     primaryColor: '#27272A',
     secondaryColor: '#73020C',
-    surfaceMode: 'light', // 'light' | 'dark' (se ajusta automáticamente según el tono del logo)
+    logoBgColor: '#FFFFFF', // Fondo de la zona del logotipo/cabecera (hoja siempre blanca imprimible)
     logoTone: 'none', // 'none' | 'light' | 'dark' | 'color'
+    logoExtractedPalette: [], // Hasta 5 colores extraídos del logo
     logoExtractedPrimary: null,
     logoExtractedSecondary: null,
-    logoExtractedSurface: null,
+    logoExtractedBg: null,
+    logoRecommendation: '',
     logoDataUrl: '',
     signatureDataUrl: '',
     signatureName: 'Dirección Comercial',

@@ -30,7 +30,7 @@ export async function exportQuoteToPdf(element, quote, profile) {
 
   const paperKey = profile?.design?.paperSize === 'a4' ? 'a4' : 'letter'
   const paper = PAPER_SIZES[paperKey]
-  const paperBg = profile?.design?.surfaceMode === 'dark' ? '#18181B' : '#ffffff'
+  const paperBg = '#ffffff'
   const filename = `${buildExportBaseName(quote)}.pdf`
 
   // Clon limpio fuera de pantalla a escala 100%

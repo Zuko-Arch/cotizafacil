@@ -1,30 +1,33 @@
 import React from 'react'
 
 /**
- * Lockup unificado oficial de BZartWeb + Cotiza:
- * - Imagotipo extraído fielmente de `Logo secundario.svg` respetando proporciones y área de seguridad.
- * - "Cotiza" integrado directamente sin guion ni recuadro, alineado a la altura óptica de "BZartWeb"
- *   para formar una sola identidad visual coherente.
+ * Lockup oficial unificado: `[Imagotipo BZartWeb] - Cotiza`
+ * - Mismo color corporativo (#27272A sobre fondo claro, #FFFFFF sobre fondo oscuro)
+ *   para que "- Cotiza" se perciba como parte nativa del logotipo.
+ * - Proporción, peso y altura óptica igualados a las letras "BZartWeb".
  */
 export default function BzartBrandMark({ variant = 'light', showToolBadge = true, size = 'md' }) {
   const isDark = variant === 'dark'
-  const logoFill = isDark ? '#FFFFFF' : '#27272A'
-  const heightClass = size === 'sm' ? 'h-5 sm:h-7' : 'h-6 sm:h-8'
-  const wordmarkSize =
+  const brandFill = isDark ? '#FFFFFF' : '#27272A'
+  const heightClass = size === 'sm' ? 'h-5 sm:h-6' : 'h-6 sm:h-7'
+  const textSizeClass =
     size === 'sm'
-      ? 'text-[13px] sm:text-[17px]'
-      : 'text-[15px] sm:text-[19px]'
+      ? 'text-[11px] sm:text-[14px]'
+      : 'text-[13px] sm:text-[16px]'
 
   return (
-    <div className="inline-flex items-center gap-1 sm:gap-1.5 select-none">
-      {/* Imagotipo BZartWeb (sin distorsión, sin contornos, proporciones exactas 1237.25 : 302.35) */}
+    <div
+      className="inline-flex items-center gap-1 sm:gap-1.5 select-none"
+      style={{ color: brandFill }}
+    >
+      {/* Imagotipo BZartWeb (trazos exactos de Logo secundario.svg, 1237.25 : 302.35) */}
       <svg
         viewBox="0 0 1237.25 302.35"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
         aria-label="BZart Web"
         className={`${heightClass} w-auto shrink-0`}
-        fill={logoFill}
+        fill="currentColor"
       >
         <g>
           <g>
@@ -52,11 +55,12 @@ export default function BzartBrandMark({ variant = 'light', showToolBadge = true
 
       {showToolBadge && (
         <span
-          className={`font-heading font-extrabold tracking-[-0.03em] leading-none translate-y-[0.5px] ${wordmarkSize} ${
-            isDark ? 'text-[#F7B718]' : 'text-[#73020C]'
-          }`}
+          className={`inline-flex items-center gap-1 sm:gap-1.5 font-heading font-bold tracking-[-0.02em] leading-none translate-y-[0.5px] ${textSizeClass}`}
         >
-          Cotiza
+          <span aria-hidden="true" className="opacity-70 font-semibold">
+            -
+          </span>
+          <span>Cotiza</span>
         </span>
       )}
     </div>
