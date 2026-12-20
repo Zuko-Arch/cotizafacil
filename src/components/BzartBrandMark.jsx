@@ -1,18 +1,23 @@
 import React from 'react'
 
 /**
- * Imagotipo oficial de BZart Web (extraído fielmente de `Logo secundario.svg`)
- * respetando proporciones y área de seguridad según el Manual de Marca BZart Web.
- * Acompañado del identificador de la herramienta ("— Cotiza").
+ * Lockup unificado oficial de BZartWeb + Cotiza:
+ * - Imagotipo extraído fielmente de `Logo secundario.svg` respetando proporciones y área de seguridad.
+ * - "Cotiza" integrado directamente sin guion ni recuadro, alineado a la altura óptica de "BZartWeb"
+ *   para formar una sola identidad visual coherente.
  */
 export default function BzartBrandMark({ variant = 'light', showToolBadge = true, size = 'md' }) {
   const isDark = variant === 'dark'
   const logoFill = isDark ? '#FFFFFF' : '#27272A'
   const heightClass = size === 'sm' ? 'h-5 sm:h-7' : 'h-6 sm:h-8'
+  const wordmarkSize =
+    size === 'sm'
+      ? 'text-[13px] sm:text-[17px]'
+      : 'text-[15px] sm:text-[19px]'
 
   return (
-    <div className="inline-flex items-center gap-1.5 sm:gap-3 select-none">
-      {/* Imagotipo BZart Web (sin distorsión, sin contornos, proporciones exactas 1237.25 : 302.35) */}
+    <div className="inline-flex items-center gap-1 sm:gap-1.5 select-none">
+      {/* Imagotipo BZartWeb (sin distorsión, sin contornos, proporciones exactas 1237.25 : 302.35) */}
       <svg
         viewBox="0 0 1237.25 302.35"
         xmlns="http://www.w3.org/2000/svg"
@@ -46,23 +51,13 @@ export default function BzartBrandMark({ variant = 'light', showToolBadge = true
       </svg>
 
       {showToolBadge && (
-        <div className="inline-flex items-center gap-1.5 sm:gap-2">
-          <span
-            className={`hidden sm:inline text-sm font-light ${isDark ? 'text-zinc-500' : 'text-zinc-300'}`}
-            aria-hidden="true"
-          >
-            —
-          </span>
-          <span
-            className={`font-heading text-[11px] sm:text-sm font-bold tracking-tight px-1.5 sm:px-2 py-0.5 rounded-md border ${
-              isDark
-                ? 'bg-[#73020C] text-white border-[#F7B718]/40'
-                : 'bg-[#73020C] text-white border-[#73020C]'
-            }`}
-          >
-            Cotiza
-          </span>
-        </div>
+        <span
+          className={`font-heading font-extrabold tracking-[-0.03em] leading-none translate-y-[0.5px] ${wordmarkSize} ${
+            isDark ? 'text-[#F7B718]' : 'text-[#73020C]'
+          }`}
+        >
+          Cotiza
+        </span>
       )}
     </div>
   )

@@ -30,6 +30,7 @@ export async function exportQuoteToPdf(element, quote, profile) {
 
   const paperKey = profile?.design?.paperSize === 'a4' ? 'a4' : 'letter'
   const paper = PAPER_SIZES[paperKey]
+  const paperBg = profile?.design?.surfaceMode === 'dark' ? '#18181B' : '#ffffff'
   const filename = `${buildExportBaseName(quote)}.pdf`
 
   // Clon limpio fuera de pantalla a escala 100%
@@ -38,7 +39,7 @@ export async function exportQuoteToPdf(element, quote, profile) {
   wrapper.style.left = '-10000px'
   wrapper.style.top = '0'
   wrapper.style.width = `${paper.widthPx}px`
-  wrapper.style.background = '#ffffff'
+  wrapper.style.background = paperBg
   wrapper.style.zIndex = '-1'
 
   const clone = element.cloneNode(true)
@@ -60,7 +61,7 @@ export async function exportQuoteToPdf(element, quote, profile) {
         scale: 2,
         useCORS: true,
         logging: false,
-        backgroundColor: '#ffffff',
+        backgroundColor: paperBg,
         windowWidth: paper.widthPx,
       },
       jsPDF: {

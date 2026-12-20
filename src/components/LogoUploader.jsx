@@ -1,6 +1,10 @@
 import React, { useRef, useState } from 'react'
-import { Palette, RotateCcw, Sparkles, Trash2, Upload } from 'lucide-react'
-import { extractColorsFromDataUrl, getContrastText } from '../utils/colorExtractor'
+import { Moon, Palette, RotateCcw, Sparkles, Sun, Trash2, Upload } from 'lucide-react'
+import {
+  extractColorsFromDataUrl,
+  getContrastText,
+  normalizeSvgDataUrl,
+} from '../utils/colorExtractor'
 import { COLOR_PALETTES } from '../utils/constants'
 
 export default function LogoUploader({ design, onUpdateDesign }) {
@@ -13,7 +17,8 @@ export default function LogoUploader({ design, onUpdateDesign }) {
     setErrorMsg('')
     if (!file) return
     const validTypes = ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml']
-    if (!validTypes.includes(file.type)) {
+    const isSvgExt = file.name?.toLowerCase().endsWith('.svg')
+    if (!validTypes.includes(file.type) && !isSvgExt) {
       setErrorMsg('Formato no soportado. Usa PNG, JPG, WEBP o SVG.')
       return
     }
@@ -25,15 +30,19 @@ export default function LogoUploader({ design, onUpdateDesign }) {
     setExtracting(true)
     const reader = new FileReader()
     reader.onload = async (e) => {
-      const dataUrl = e.target?.result
-      if (typeof dataUrl === 'string') {
+      const rawDataUrl = e.target?.result
+      if (typeof rawDataUrl === 'string') {
+        const dataUrl = normalizeSvgDataUrl(rawDataUrl)
         const extracted = await extractColorsFromDataUrl(dataUrl)
         onUpdateDesign({
           logoDataUrl: dataUrl,
           primaryColor: extracted.primary,
           secondaryColor: extracted.secondary,
+          logoTone: extracted.logoTone,
+          surfaceMode: extracted.suggestedSurface,
           logoExtractedPrimary: extracted.primary,
           logoExtractedSecondary: extracted.secondary,
+          logoExtractedSurface: extracted.suggestedSurface,
         })
       }
       setExtracting(false)
@@ -52,14 +61,23 @@ export default function LogoUploader({ design, onUpdateDesign }) {
     processFile(file)
   }
 
-  const primaryContrast = getContrastText(design.primaryColor || '#1D4ED8')
+  const primaryContrast = getContrastText(design.primaryColor || '#27272A')
+  const isLightLogo = design.logoTone === 'light'
+  const surfaceMode = design.surfaceMode === 'dark' ? 'dark' : 'light'
+
+  const toneBadgeText =
+    design.logoTone === 'light'
+      ? 'Logo claro/blanco detectado → Tema oscuro aplicado'
+      : design.logoTone === 'dark'
+        ? 'Logo oscuro/negro detectado → Fondo claro aplicado'
+        : 'Colores corporativos extraídos del logo'
 
   return (
     <div className="space-y-4">
       {/* Zona Drag & Drop de Logotipo */}
       <div>
-        <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-          Logotipo de tu negocio (extrae tus colores automáticamente)
+        <label className="block text-xs font-semibold text-[#27272A] mb-1.5">
+          Logotipo de tu negocio (detecta colores y fondo automáticamente)
         </label>
         <div
           onDragOver={(e) => {
@@ -78,7 +96,7 @@ export default function LogoUploader({ design, onUpdateDesign }) {
           <input
             ref={fileInputRef}
             type="file"
-            accept="image/png,image/jpeg,image/webp,image/svg+xml"
+            accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg"
             className="hidden"
             onChange={(e) => {
               processFile(e.target.files?.[0])
@@ -88,7 +106,13 @@ export default function LogoUploader({ design, onUpdateDesign }) {
 
           {design.logoDataUrl ? (
             <>
-              <div className="w-16 h-14 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-center p-1.5 shrink-0">
+              <div
+                className={`w-16 h-14 rounded-lg border flex items-center justify-center p-1.5 shrink-0 ${
+                  isLightLogo
+                    ? 'bg-[#27272A] border-zinc-700'
+                    : 'bg-zinc-50 border-zinc-200'
+                }`}
+              >
                 <img
                   src={design.logoDataUrl}
                   alt="Logo cargado"
@@ -97,10 +121,12 @@ export default function LogoUploader({ design, onUpdateDesign }) {
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-semibold text-[#27272A] flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-[#73020C]" />
-                  {extracting ? 'Analizando colores del logo...' : 'Logo guardado localmente'}
+                  <Sparkles className="w-3.5 h-3.5 text-[#73020C] shrink-0" />
+                  <span className="truncate">
+                    {extracting ? 'Analizando colores del logo...' : toneBadgeText}
+                  </span>
                 </p>
-                <p className="text-[11px] text-slate-500 mt-0.5">
+                <p className="text-[11px] text-[#5E6064] mt-0.5">
                   Haz clic o arrastra otra imagen para reemplazarlo.
                 </p>
               </div>
@@ -110,12 +136,15 @@ export default function LogoUploader({ design, onUpdateDesign }) {
                   e.stopPropagation()
                   onUpdateDesign({
                     logoDataUrl: '',
+                    logoTone: 'none',
+                    surfaceMode: 'light',
                     logoExtractedPrimary: null,
                     logoExtractedSecondary: null,
+                    logoExtractedSurface: null,
                   })
                 }}
                 title="Eliminar logo"
-                className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition"
+                className="p-1.5 rounded-lg text-zinc-400 hover:text-rose-600 hover:bg-rose-50 transition"
               >
                 <Trash2 className="w-4 h-4" />
               </button>
@@ -125,11 +154,11 @@ export default function LogoUploader({ design, onUpdateDesign }) {
               <div className="w-9 h-9 rounded-full bg-[#73020C]/10 text-[#73020C] flex items-center justify-center mb-1.5">
                 <Upload className="w-4 h-4" />
               </div>
-              <p className="text-xs font-semibold text-slate-700">
+              <p className="text-xs font-semibold text-[#27272A]">
                 Arrastra tu logo aquí o haz clic para subir
               </p>
-              <p className="text-[11px] text-slate-400 mt-0.5">
-                PNG, JPG, WEBP o SVG · Se guarda en Base64 en tu navegador
+              <p className="text-[11px] text-[#5E6064] mt-0.5">
+                PNG, JPG, WEBP o SVG · Adapta colores y fondo claro/oscuro al instante
               </p>
             </div>
           )}
@@ -137,11 +166,47 @@ export default function LogoUploader({ design, onUpdateDesign }) {
         {errorMsg && <p className="text-[11px] text-rose-600 mt-1">{errorMsg}</p>}
       </div>
 
+      {/* Modo de fondo del documento (Claro / Oscuro) */}
+      <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-zinc-50 border border-zinc-200/80">
+        <div>
+          <span className="block text-[11px] font-semibold text-[#27272A]">
+            Fondo del documento
+          </span>
+          <span className="block text-[10px] text-[#5E6064]">
+            Automático según tu logo (editable)
+          </span>
+        </div>
+        <div className="inline-flex rounded-lg bg-white border border-zinc-200 p-0.5 text-[11px] font-semibold">
+          <button
+            type="button"
+            onClick={() => onUpdateDesign({ surfaceMode: 'light' })}
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md transition ${
+              surfaceMode === 'light'
+                ? 'bg-[#27272A] text-white shadow-xs'
+                : 'text-[#5E6064] hover:text-[#27272A]'
+            }`}
+          >
+            <Sun className="w-3 h-3" /> Claro
+          </button>
+          <button
+            type="button"
+            onClick={() => onUpdateDesign({ surfaceMode: 'dark' })}
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md transition ${
+              surfaceMode === 'dark'
+                ? 'bg-[#27272A] text-white shadow-xs'
+                : 'text-[#5E6064] hover:text-[#27272A]'
+            }`}
+          >
+            <Moon className="w-3 h-3" /> Oscuro
+          </button>
+        </div>
+      </div>
+
       {/* Colores Manuales + Indicador de Contraste WCAG */}
       <div className="space-y-2.5">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
-            <Palette className="w-3.5 h-3.5 text-slate-500" />
+          <span className="text-xs font-semibold text-[#27272A] flex items-center gap-1.5">
+            <Palette className="w-3.5 h-3.5 text-[#5E6064]" />
             Colores de marca
           </span>
 
@@ -152,6 +217,7 @@ export default function LogoUploader({ design, onUpdateDesign }) {
                 onUpdateDesign({
                   primaryColor: design.logoExtractedPrimary,
                   secondaryColor: design.logoExtractedSecondary || design.secondaryColor,
+                  surfaceMode: design.logoExtractedSurface || 'light',
                 })
               }
               className="inline-flex items-center gap-1 text-[11px] font-medium text-[#73020C] hover:text-[#5A0209]"
@@ -163,32 +229,32 @@ export default function LogoUploader({ design, onUpdateDesign }) {
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">
-          <label className="flex items-center gap-2.5 p-2 rounded-lg border border-slate-200 bg-white cursor-pointer hover:border-slate-300">
+          <label className="flex items-center gap-2.5 p-2 rounded-lg border border-zinc-200 bg-white cursor-pointer hover:border-zinc-300">
             <input
               type="color"
-              value={design.primaryColor || '#1D4ED8'}
+              value={design.primaryColor || '#27272A'}
               onChange={(e) => onUpdateDesign({ primaryColor: e.target.value.toUpperCase() })}
               className="w-8 h-8 rounded cursor-pointer border-0 bg-transparent p-0"
             />
             <div className="min-w-0">
-              <span className="block text-[10px] font-medium text-slate-500 uppercase">Primario</span>
-              <span className="block text-xs font-mono font-semibold text-slate-800">
-                {design.primaryColor || '#1D4ED8'}
+              <span className="block text-[10px] font-medium text-[#5E6064] uppercase">Primario</span>
+              <span className="block text-xs font-mono-num font-semibold text-[#27272A]">
+                {design.primaryColor || '#27272A'}
               </span>
             </div>
           </label>
 
-          <label className="flex items-center gap-2.5 p-2 rounded-lg border border-slate-200 bg-white cursor-pointer hover:border-slate-300">
+          <label className="flex items-center gap-2.5 p-2 rounded-lg border border-zinc-200 bg-white cursor-pointer hover:border-zinc-300">
             <input
               type="color"
-              value={design.secondaryColor || '#0EA5E9'}
+              value={design.secondaryColor || '#73020C'}
               onChange={(e) => onUpdateDesign({ secondaryColor: e.target.value.toUpperCase() })}
               className="w-8 h-8 rounded cursor-pointer border-0 bg-transparent p-0"
             />
             <div className="min-w-0">
-              <span className="block text-[10px] font-medium text-slate-500 uppercase">Secundario</span>
-              <span className="block text-xs font-mono font-semibold text-slate-800">
-                {design.secondaryColor || '#0EA5E9'}
+              <span className="block text-[10px] font-medium text-[#5E6064] uppercase">Secundario</span>
+              <span className="block text-xs font-mono-num font-semibold text-[#27272A]">
+                {design.secondaryColor || '#73020C'}
               </span>
             </div>
           </label>
@@ -198,7 +264,7 @@ export default function LogoUploader({ design, onUpdateDesign }) {
         <div
           className="rounded-lg px-3 py-1.5 text-[11px] font-medium flex items-center justify-between"
           style={{
-            backgroundColor: design.primaryColor || '#1D4ED8',
+            backgroundColor: design.primaryColor || '#27272A',
             color: primaryContrast,
           }}
         >
@@ -210,7 +276,7 @@ export default function LogoUploader({ design, onUpdateDesign }) {
 
         {/* 6 Paletas Predefinidas */}
         <div>
-          <span className="block text-[11px] font-medium text-slate-500 mb-1.5">
+          <span className="block text-[11px] font-medium text-[#5E6064] mb-1.5">
             Paletas profesionales rápidas
           </span>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
@@ -244,7 +310,7 @@ export default function LogoUploader({ design, onUpdateDesign }) {
                       style={{ backgroundColor: palette.secondary }}
                     />
                   </span>
-                  <span className="text-[11px] font-medium text-slate-700 truncate">
+                  <span className="text-[11px] font-medium text-[#27272A] truncate">
                     {palette.name}
                   </span>
                 </button>
