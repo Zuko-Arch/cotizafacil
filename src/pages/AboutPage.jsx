@@ -27,16 +27,19 @@ export default function AboutPage() {
         {[
           {
             icon: Zap,
+            bg: '#DCEEB1',
             title: 'Rápido y práctico',
             desc: 'Sube tu logotipo, completa tus conceptos y descarga tu documento en minutos.',
           },
           {
             icon: ShieldCheck,
+            bg: '#C5B0F4',
             title: 'Privacidad comercial',
             desc: 'Tus tarifas, clientes y propuestas permanecen bajo tu control en todo momento.',
           },
           {
             icon: HeartHandshake,
+            bg: '#F4ECD6',
             title: 'Gratis e ilimitado',
             desc: 'PDF sin marcas de agua, Word editable y Excel con fórmulas sin límites mensuales.',
           },
@@ -45,13 +48,14 @@ export default function AboutPage() {
           return (
             <div
               key={item.title}
-              className="p-4 rounded-xl border border-zinc-200 bg-zinc-50 space-y-2"
+              className="p-5 rounded-2xl text-black space-y-2.5"
+              style={{ backgroundColor: item.bg }}
             >
-              <div className="w-9 h-9 rounded-lg bg-[#73020C]/10 text-[#73020C] flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl bg-white/80 text-black flex items-center justify-center">
                 <Icon className="w-5 h-5" />
               </div>
-              <h3 className="font-heading text-sm font-bold text-[#27272A]">{item.title}</h3>
-              <p className="text-xs text-[#5E6064] leading-relaxed">{item.desc}</p>
+              <h3 className="font-heading text-sm font-bold text-black">{item.title}</h3>
+              <p className="text-xs text-black/80 leading-relaxed">{item.desc}</p>
             </div>
           )
         })}

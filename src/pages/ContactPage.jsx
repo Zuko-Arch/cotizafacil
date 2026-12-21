@@ -32,33 +32,33 @@ export default function ContactPage() {
     >
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
         <div className="md:col-span-5 space-y-4">
-          <div className="p-4 rounded-xl border border-zinc-200 bg-zinc-50 space-y-2">
-            <div className="w-9 h-9 rounded-lg bg-[#73020C]/10 text-[#73020C] flex items-center justify-center">
+          <div className="p-5 rounded-2xl bg-[#C5B0F4]/45 space-y-2">
+            <div className="w-9 h-9 rounded-xl bg-white text-black flex items-center justify-center">
               <Mail className="w-5 h-5" />
             </div>
-            <h2 className="font-heading text-sm font-bold text-[#27272A]">
+            <h2 className="font-heading text-sm font-bold text-black">
               Atención a usuarios · {SITE_CONFIG.brandName}
             </h2>
-            <p className="text-xs text-[#5E6064] leading-relaxed">
+            <p className="text-xs text-black/80 leading-relaxed">
               Envíanos tus comentarios, ideas de nuevas herramientas para emprendedores o consultas
               mediante el formulario.
             </p>
             {SITE_CONFIG.contactEmail && (
               <a
                 href={`mailto:${SITE_CONFIG.contactEmail}`}
-                className="inline-block text-sm font-bold text-[#73020C] hover:underline break-all"
+                className="inline-block text-sm font-bold text-black underline underline-offset-4 break-all"
               >
                 {SITE_CONFIG.contactEmail}
               </a>
             )}
           </div>
 
-          <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
-            <div className="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
+          <div className="p-5 rounded-2xl bg-[#DCEEB1]/70 space-y-2">
+            <div className="w-9 h-9 rounded-xl bg-white text-black flex items-center justify-center">
               <MessageSquare className="w-5 h-5" />
             </div>
-            <h3 className="text-sm font-bold text-slate-900">Tiempo de respuesta</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <h3 className="text-sm font-bold text-black">Tiempo de respuesta</h3>
+            <p className="text-xs text-black/80 leading-relaxed">
               Revisamos cada mensaje en un plazo habitual de 24 a 72 horas hábiles. Por tu
               seguridad, nunca incluyas contraseñas ni datos bancarios confidenciales.
             </p>
@@ -122,7 +122,7 @@ export default function ContactPage() {
 
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#73020C] hover:bg-[#5A0209] text-white text-sm font-semibold transition"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black hover:bg-neutral-800 text-white text-sm font-semibold transition"
           >
             <Send className="w-4 h-4" />
             Enviar mensaje

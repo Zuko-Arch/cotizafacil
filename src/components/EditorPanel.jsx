@@ -30,6 +30,14 @@ import {
 import LogoUploader from './LogoUploader'
 import SignaturePad from './SignaturePad'
 
+const SECTION_ACCENTS = {
+  design: '#C5B0F4', // Lilac
+  business: '#DCEEB1', // Lime
+  client: '#F4ECD6', // Cream
+  items: '#C8E6CD', // Mint
+  taxes: '#F3C9B6', // Coral
+}
+
 function AccordionSection({
   domId,
   id,
@@ -41,47 +49,47 @@ function AccordionSection({
   badge,
   children,
 }) {
+  const accentBg = SECTION_ACCENTS[id] || '#F7F7F5'
   return (
     <div
       id={domId}
-      className="scroll-mt-32 rounded-xl border border-slate-200/90 bg-white overflow-hidden shadow-sm transition-shadow hover:shadow-md/40"
+      className="scroll-mt-32 rounded-2xl border border-[#E6E6E6] bg-white overflow-hidden transition-colors hover:border-[#CCCCCC]"
     >
       <button
         type="button"
         onClick={() => onToggle(id)}
-        className="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 transition-colors"
+        className="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F7F7F5]/70 transition-colors"
       >
         <div className="flex items-center gap-3 min-w-0">
           <div
-            className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
-              isOpen ? 'bg-[#73020C]/10 text-[#73020C]' : 'bg-zinc-100 text-[#5E6064]'
-            }`}
+            className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 text-black transition-colors"
+            style={{ backgroundColor: isOpen ? accentBg : '#F7F7F5' }}
           >
             <Icon className="w-4 h-4" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h2 className="font-heading text-sm font-bold text-[#27272A] tracking-tight">
+              <h2 className="font-heading text-sm font-semibold text-black tracking-[-0.02em]">
                 {title}
               </h2>
               {badge && (
-                <span className="px-2 py-0.5 rounded-full bg-[#73020C]/10 text-[#73020C] text-[10px] font-bold tabular-nums">
+                <span className="px-2 py-0.5 rounded-full bg-black text-white text-[10px] font-mono-num font-semibold">
                   {badge}
                 </span>
               )}
             </div>
-            {subtitle && <p className="text-xs text-[#5E6064] truncate mt-0.5">{subtitle}</p>}
+            {subtitle && <p className="text-xs text-[#555555] truncate mt-0.5">{subtitle}</p>}
           </div>
         </div>
         <ChevronDown
-          className={`w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200 ${
-            isOpen ? 'rotate-180 text-[#73020C]' : ''
+          className={`w-4 h-4 text-[#666666] shrink-0 transition-transform duration-200 ${
+            isOpen ? 'rotate-180 text-black' : ''
           }`}
         />
       </button>
 
       {isOpen && (
-        <div className="px-4 sm:px-5 pb-5 pt-3 border-t border-slate-100 space-y-4">{children}</div>
+        <div className="px-4 sm:px-5 pb-5 pt-4 border-t border-[#F1F1F1] space-y-4">{children}</div>
       )}
     </div>
   )
@@ -91,8 +99,8 @@ function ToggleSwitch({ checked, onChange, label, hint }) {
   return (
     <label className="flex items-center justify-between gap-3 py-1.5 cursor-pointer select-none">
       <div className="min-w-0">
-        <span className="block text-xs font-semibold text-slate-800">{label}</span>
-        {hint && <span className="block text-[11px] text-slate-400">{hint}</span>}
+        <span className="block text-xs font-semibold text-black">{label}</span>
+        {hint && <span className="block text-[11px] text-[#666666]">{hint}</span>}
       </div>
       <button
         type="button"
@@ -100,7 +108,7 @@ function ToggleSwitch({ checked, onChange, label, hint }) {
         aria-checked={checked}
         onClick={() => onChange(!checked)}
         className={`relative inline-flex h-5 w-9 shrink-0 rounded-full transition-colors ${
-          checked ? 'bg-[#73020C]' : 'bg-zinc-300'
+          checked ? 'bg-black' : 'bg-[#DCDCD8]'
         }`}
       >
         <span
@@ -290,15 +298,15 @@ export default function EditorPanel({
   }
 
   const inputCls =
-    'w-full rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs text-[#27272A] placeholder:text-zinc-400 focus:border-[#73020C] focus:ring-2 focus:ring-[#73020C]/15 focus:outline-none transition'
-  const labelCls = 'block text-[11px] font-semibold text-[#27272A] mb-1'
+    'w-full rounded-xl border border-[#E6E6E6] bg-[#F7F7F5]/60 px-3 py-2 text-xs text-black placeholder:text-[#8E8E8A] hover:border-[#CCCCCC] focus:bg-white focus:border-black focus:outline-none transition'
+  const labelCls = 'block text-[11px] font-semibold text-black mb-1'
 
   return (
     <div className="space-y-3.5">
-      {/* Barra rápida de navegación por secciones */}
+      {/* Barra rápida de navegación por secciones (estilo píldora Figma) */}
       <nav
         aria-label="Navegación rápida de secciones"
-        className="sticky top-[57px] lg:top-0 z-20 -mx-1 px-1 py-2 bg-[#F4F4F5]/95 backdrop-blur-sm border-b border-zinc-200/80 flex items-center gap-1.5 overflow-x-auto no-scrollbar"
+        className="sticky top-[57px] lg:top-0 z-20 -mx-1 px-1 py-2.5 bg-[#F7F7F5]/95 backdrop-blur-sm border-b border-[#E6E6E6] flex items-center gap-1.5 overflow-x-auto no-scrollbar"
       >
         {quickNavItems.map((nav) => (
           <button
@@ -307,16 +315,18 @@ export default function EditorPanel({
             onClick={() => jumpToSection(nav.id)}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs transition-all shrink-0 border ${
               nav.active
-                ? 'bg-white border-[#73020C]/35 text-[#27272A] font-semibold shadow-xs'
-                : 'bg-white/80 border-zinc-200/80 text-[#5E6064] font-medium hover:text-[#27272A] hover:border-zinc-300'
+                ? 'bg-black border-black text-white font-semibold'
+                : 'bg-white border-[#E6E6E6] text-[#555555] font-medium hover:text-black hover:border-black/40'
             }`}
           >
             {nav.done ? (
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+              <CheckCircle2
+                className={`w-3.5 h-3.5 shrink-0 ${nav.active ? 'text-[#DCEEB1]' : 'text-[#1EA64A]'}`}
+              />
             ) : (
               <span
                 className={`w-2 h-2 rounded-full shrink-0 ${
-                  nav.active ? 'bg-[#73020C]' : 'bg-zinc-300'
+                  nav.active ? 'bg-[#C5B0F4]' : 'bg-[#D4D4D0]'
                 }`}
               />
             )}
@@ -326,8 +336,8 @@ export default function EditorPanel({
       </nav>
 
       {savedNotice && (
-        <div className="sticky top-12 z-20 rounded-xl bg-emerald-600 text-white px-3.5 py-2 text-xs font-semibold shadow-lg flex items-center gap-2">
-          <Sparkles className="w-4 h-4 shrink-0" />
+        <div className="sticky top-12 z-20 rounded-full bg-black text-white px-4 py-2 text-xs font-medium shadow-lg flex items-center gap-2">
+          <Sparkles className="w-3.5 h-3.5 text-[#DCEEB1] shrink-0" />
           {savedNotice}
         </div>
       )}
@@ -355,14 +365,14 @@ export default function EditorPanel({
                   key={tpl.id}
                   type="button"
                   onClick={() => onUpdateDesign({ template: tpl.id })}
-                  className={`p-2.5 rounded-xl border text-left transition ${
+                  className={`p-3 rounded-xl border text-left transition ${
                     active
-                      ? 'border-[#73020C] bg-[#73020C]/5 ring-1 ring-[#73020C]/25'
-                      : 'border-zinc-200 bg-white hover:border-zinc-300'
+                      ? 'border-black bg-[#F7F7F5] ring-1 ring-black'
+                      : 'border-[#E6E6E6] bg-white hover:border-[#BBBBBB]'
                   }`}
                 >
-                  <p className="text-xs font-bold text-slate-900">{tpl.name}</p>
-                  <p className="text-[10px] text-slate-500 mt-0.5 leading-snug">
+                  <p className="text-xs font-semibold text-black">{tpl.name}</p>
+                  <p className="text-[10px] text-[#555555] mt-0.5 leading-snug">
                     {tpl.description}
                   </p>
                 </button>
@@ -709,7 +719,7 @@ export default function EditorPanel({
             onSaveClientToDirectory(quote.client)
             flashNotice(`Cliente "${quote.client.name}" guardado en tus clientes frecuentes.`)
           }}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#73020C] hover:text-[#5A0209]"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-black hover:underline underline-offset-4"
         >
           <UserCheck className="w-3.5 h-3.5" />
           Guardar este cliente para futuras cotizaciones
@@ -771,7 +781,7 @@ export default function EditorPanel({
                 type="button"
                 onClick={insertFromCatalog}
                 disabled={!selectedServiceId}
-                className="px-2.5 py-1.5 rounded-lg bg-[#27272A] disabled:bg-zinc-300 text-white text-xs font-semibold shrink-0 hover:bg-[#73020C] transition"
+                className="px-3 py-1.5 rounded-full bg-black disabled:bg-[#CCCCCC] text-white text-xs font-semibold shrink-0 hover:bg-neutral-800 transition"
               >
                 +
               </button>
@@ -1014,7 +1024,7 @@ export default function EditorPanel({
         <button
           type="button"
           onClick={addNewItem}
-          className="w-full py-2.5 rounded-xl border-2 border-dashed border-zinc-200 hover:border-[#73020C]/50 hover:bg-[#73020C]/5 text-[#73020C] text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
+          className="w-full py-2.5 rounded-full border border-dashed border-black/30 hover:border-black hover:bg-[#F7F7F5] text-black text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
         >
           <Plus className="w-4 h-4" />
           Agregar concepto
@@ -1044,10 +1054,10 @@ export default function EditorPanel({
                 key={m.id}
                 type="button"
                 onClick={() => onUpdateQuote({ taxMode: m.id })}
-                className={`py-2 px-2 rounded-lg text-[11px] font-semibold border transition ${
+                className={`py-2 px-2 rounded-full text-[11px] font-semibold border transition ${
                   quote.taxMode === m.id
-                    ? 'border-[#27272A] bg-[#27272A] text-white shadow-xs'
-                    : 'border-zinc-200 bg-white text-[#5E6064] hover:bg-zinc-50'
+                    ? 'border-black bg-black text-white'
+                    : 'border-[#E6E6E6] bg-white text-[#555555] hover:border-black/40 hover:text-black'
                 }`}
               >
                 {m.label}

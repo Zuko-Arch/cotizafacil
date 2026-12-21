@@ -103,10 +103,10 @@ export default function LogoUploader({ design, onUpdateDesign }) {
           onDragLeave={() => setIsDragging(false)}
           onDrop={handleDrop}
           onClick={() => fileInputRef.current?.click()}
-          className={`relative cursor-pointer rounded-xl border-2 border-dashed p-3.5 transition-all flex items-center gap-3.5 ${
+          className={`relative cursor-pointer rounded-2xl border border-dashed p-4 transition-all flex items-center gap-3.5 ${
             isDragging
-              ? 'border-[#73020C] bg-[#73020C]/5'
-              : 'border-zinc-200 hover:border-[#73020C]/50 hover:bg-zinc-50/70 bg-white'
+              ? 'border-black bg-[#C5B0F4]/20'
+              : 'border-[#CCCCCC] hover:border-black hover:bg-[#F7F7F5] bg-[#F7F7F5]/50'
           }`}
         >
           <input
@@ -166,13 +166,13 @@ export default function LogoUploader({ design, onUpdateDesign }) {
             </>
           ) : (
             <div className="w-full py-2 flex flex-col items-center justify-center text-center">
-              <div className="w-9 h-9 rounded-full bg-[#73020C]/10 text-[#73020C] flex items-center justify-center mb-1.5">
+              <div className="w-10 h-10 rounded-full bg-[#C5B0F4] text-black flex items-center justify-center mb-2">
                 <Upload className="w-4 h-4" />
               </div>
-              <p className="text-xs font-semibold text-[#27272A]">
+              <p className="text-xs font-semibold text-black">
                 Arrastra tu logo aquí o haz clic para subir
               </p>
-              <p className="text-[11px] text-[#5E6064] mt-0.5">
+              <p className="text-[11px] text-[#555555] mt-0.5">
                 PNG, JPG, WEBP o SVG · Hoja siempre imprimible en claro con cabecera adaptable
               </p>
             </div>
@@ -187,9 +187,9 @@ export default function LogoUploader({ design, onUpdateDesign }) {
           {design.logoRecommendation && (
             <div className="flex items-start justify-between gap-2 text-[11px] leading-snug text-[#27272A] bg-white border border-zinc-200/80 rounded-lg px-2.5 py-2">
               <p className="flex items-start gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[#73020C] shrink-0 mt-0.5" />
+                <Sparkles className="w-3.5 h-3.5 text-black shrink-0 mt-0.5" />
                 <span>
-                  <strong className="text-[#73020C]">Recomendación:</strong>{' '}
+                  <strong className="text-black">Recomendación:</strong>{' '}
                   {design.logoRecommendation}
                 </span>
               </p>
@@ -289,7 +289,7 @@ export default function LogoUploader({ design, onUpdateDesign }) {
                   logoBgColor: design.logoExtractedBg || '#FFFFFF',
                 })
               }
-              className="inline-flex items-center gap-1 text-[11px] font-medium text-[#73020C] hover:text-[#5A0209] shrink-0"
+              className="inline-flex items-center gap-1 text-[11px] font-semibold text-black hover:underline underline-offset-2 shrink-0"
             >
               <RotateCcw className="w-3 h-3" />
               Restaurar recomendados
@@ -362,10 +362,10 @@ export default function LogoUploader({ design, onUpdateDesign }) {
                 key={bg.hex}
                 type="button"
                 onClick={() => onUpdateDesign({ logoBgColor: bg.hex })}
-                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[10px] font-medium transition ${
+                className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-[10px] font-medium transition ${
                   active
-                    ? 'border-[#73020C] bg-[#73020C]/5 text-[#73020C] font-bold'
-                    : 'border-zinc-200 bg-white text-[#5E6064] hover:border-zinc-300'
+                    ? 'border-black bg-black text-white font-semibold'
+                    : 'border-[#E6E6E6] bg-white text-[#555555] hover:border-black/40 hover:text-black'
                 }`}
               >
                 <span
@@ -412,10 +412,10 @@ export default function LogoUploader({ design, onUpdateDesign }) {
                       secondaryColor: palette.secondary,
                     })
                   }
-                  className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg border text-left transition ${
+                  className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-left transition ${
                     active
-                      ? 'border-[#73020C] bg-[#73020C]/5 ring-1 ring-[#73020C]/25'
-                      : 'border-zinc-200 bg-white hover:border-zinc-300'
+                      ? 'border-black bg-[#F7F7F5] ring-1 ring-black'
+                      : 'border-[#E6E6E6] bg-white hover:border-[#BBBBBB]'
                   }`}
                 >
                   <span className="flex items-center shrink-0">

@@ -14,26 +14,26 @@ export default function DownloadSuccessModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 print:hidden no-print"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 backdrop-blur-sm p-4 print:hidden no-print"
       onClick={onClose}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-label="Documento descargado con éxito"
-        className="w-full max-w-lg rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden"
+        className="w-full max-w-lg rounded-[24px] bg-white shadow-[0_32px_80px_rgba(0,0,0,0.28)] border border-[#E6E6E6] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
-              <CheckCircle2 className="w-5 h-5" />
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E6E6E6]">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-full bg-[#C8E6CD] text-black flex items-center justify-center">
+              <CheckCircle2 className="w-5 h-5 text-[#1EA64A]" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900">
+              <h3 className="font-heading text-base font-bold text-black">
                 ¡Tu documento se descargó con éxito!
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#555555]">
                 Documento listo para enviar a tu cliente, sin marcas de agua.
               </p>
             </div>
@@ -41,23 +41,23 @@ export default function DownloadSuccessModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            className="w-8 h-8 rounded-full border border-[#E6E6E6] hover:border-black hover:bg-[#F7F7F5] text-black flex items-center justify-center transition"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         <div className="p-6 space-y-4">
-          <div className="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 flex items-center justify-between gap-3">
+          <div className="rounded-2xl bg-[#F7F7F5] border border-[#E6E6E6] px-4 py-3 flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <span className="text-[11px] uppercase font-semibold text-slate-400">
+              <span className="font-mono-eyebrow text-[10px] text-[#666666]">
                 Archivo generado ({exportInfo.format})
               </span>
-              <p className="text-sm font-mono font-semibold text-slate-800 truncate">
+              <p className="text-sm font-mono font-semibold text-black truncate mt-0.5">
                 {exportInfo.filename}
               </p>
             </div>
-            <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-semibold shrink-0">
+            <span className="px-2.5 py-1 rounded-full bg-[#DCEEB1] text-black text-xs font-semibold shrink-0">
               Guardado en historial
             </span>
           </div>
@@ -66,7 +66,7 @@ export default function DownloadSuccessModal({
             <button
               type="button"
               onClick={onCopyWhatsApp}
-              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-black hover:bg-neutral-800 text-white text-xs font-semibold transition"
             >
               <Copy className="w-4 h-4" />
               Copiar resumen para WhatsApp
@@ -74,9 +74,9 @@ export default function DownloadSuccessModal({
             <button
               type="button"
               onClick={onOpenWhatsApp}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold transition"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border border-[#E6E6E6] bg-[#C8E6CD]/60 hover:bg-[#C8E6CD] text-black text-xs font-semibold transition"
             >
-              <MessageCircle className="w-4 h-4" />
+              <MessageCircle className="w-4 h-4 text-[#1EA64A]" />
               Abrir WhatsApp
             </button>
           </div>

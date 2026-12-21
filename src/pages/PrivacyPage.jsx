@@ -48,7 +48,7 @@ export default function PrivacyPage() {
               href="https://www.google.com/settings/ads"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#73020C] font-semibold hover:underline"
+              className="text-black font-semibold underline underline-offset-2 hover:text-[#FF3D8B]"
             >
               Configuración de anuncios de Google
             </a>{' '}
@@ -57,7 +57,7 @@ export default function PrivacyPage() {
               href="https://www.aboutads.info/choices/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#73020C] font-semibold hover:underline"
+              className="text-black font-semibold underline underline-offset-2 hover:text-[#FF3D8B]"
             >
               www.aboutads.info
             </a>

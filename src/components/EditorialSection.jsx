@@ -4,11 +4,8 @@ import {
   ChevronDown,
   Cloud,
   FileSpreadsheet,
-  FileText,
   Lock,
   Palette,
-  ShieldCheck,
-  Sparkles,
 } from 'lucide-react'
 import { SITE_CONFIG } from '../utils/siteConfig'
 import AdSlot from './AdSlot'
@@ -16,21 +13,25 @@ import AdSlot from './AdSlot'
 const STEPS = [
   {
     number: '01',
+    bg: '#DCEEB1',
     title: 'Sube tu logotipo y personaliza tu marca',
     text: 'Arrastra tu logo en PNG, JPG, WEBP o SVG. El sistema extrae automáticamente los colores de tu marca y recomienda el mejor contraste de lectura para un acabado impecable.',
   },
   {
     number: '02',
+    bg: '#C5B0F4',
     title: 'Completa los datos de tu empresa y cliente',
     text: 'Ingresa tu información comercial, título del proyecto, folio correlativo y días de vigencia. Los datos de tu empresa se conservan listos para tus próximas cotizaciones.',
   },
   {
     number: '03',
+    bg: '#F4ECD6',
     title: 'Detalla productos, servicios y extras opcionales',
     text: 'Agrega cantidades, precios, descuentos por concepto, fotografías de referencia y marca servicios adicionales como "Opcional" para ofrecer mejoras sin alterar el total principal.',
   },
   {
     number: '04',
+    bg: '#C8E6CD',
     title: 'Descarga en PDF, Word o Excel y comparte por WhatsApp',
     text: 'Obtén un PDF limpio sin marcas de agua, un documento Word (.docx) editable o una hoja de cálculo Excel (.xlsx) con fórmulas listas. También puedes copiar el resumen comercial para WhatsApp en un clic.',
   },
@@ -67,46 +68,52 @@ export default function EditorialSection() {
   const [openFaq, setOpenFaq] = useState(0)
 
   return (
-    <section className="print:hidden no-print bg-white border-t border-slate-200 mt-8">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-14">
-        {/* Guía paso a paso */}
+    <section className="print:hidden no-print bg-white border-t border-[#E6E6E6]">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20 space-y-20">
+        {/* Guía paso a paso con bloques pastel característicos del sistema Figma */}
         <div>
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#73020C]/10 text-[#73020C] text-xs font-bold uppercase tracking-wide">
-              <Sparkles className="w-3.5 h-3.5" /> Guía práctica para emprendedores · BZart Web
+            <span className="font-mono-eyebrow inline-block px-3 py-1 rounded-full bg-[#F7F7F5] border border-[#E6E6E6] text-[11px] text-black">
+              GUÍA PRÁCTICA · BZART WEB
             </span>
-            <h2 className="font-heading mt-3 text-2xl sm:text-3xl font-extrabold text-[#27272A] tracking-tight">
+            <h2 className="font-heading mt-4 text-3xl sm:text-4xl font-bold text-black tracking-[-0.03em] leading-[1.1]">
               Cómo crear una cotización profesional paso a paso
             </h2>
-            <p className="mt-2.5 text-sm sm:text-base text-[#5E6064] leading-relaxed">
+            <p className="mt-3 text-base text-[#555555] leading-relaxed">
               Una propuesta comercial clara, ordenada y alineada con tu identidad visual transmite
-              confianza desde el primer vistazo y facilita la aprobación de tus clientes:
+              confianza desde el primer vistazo y facilita la aprobación de tus clientes.
             </p>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
             {STEPS.map((step) => (
               <article
                 key={step.number}
-                className="p-5 rounded-2xl border border-zinc-200 bg-zinc-50/60 hover:bg-white hover:shadow-md transition"
+                className="p-6 sm:p-7 rounded-[24px] text-black flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5"
+                style={{ backgroundColor: step.bg }}
               >
-                <span className="inline-block text-xs font-mono font-extrabold text-[#73020C] bg-[#73020C]/10 px-2.5 py-1 rounded-lg">
-                  PASO {step.number}
-                </span>
-                <h3 className="font-heading mt-3 text-base font-bold text-[#27272A]">
-                  {step.title}
-                </h3>
-                <p className="mt-1.5 text-sm text-[#5E6064] leading-relaxed">{step.text}</p>
+                <div>
+                  <span className="font-mono-eyebrow inline-block text-[11px] font-semibold bg-white/80 text-black px-3 py-1 rounded-full">
+                    PASO {step.number}
+                  </span>
+                  <h3 className="font-heading mt-4 text-xl font-bold text-black tracking-[-0.025em] leading-snug">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-black/80 leading-relaxed">{step.text}</p>
+                </div>
               </article>
             ))}
           </div>
 
-          {/* Checklist de elementos clave */}
-          <div className="mt-8 p-6 rounded-2xl bg-gradient-to-br from-[#27272A] via-[#27272A] to-[#73020C] text-white border border-zinc-800">
-            <h3 className="font-heading text-lg font-bold">
+          {/* Bloque Checklist en Negro Puro Inverso (Figma Inverse Canvas) */}
+          <div className="mt-6 p-7 sm:p-9 rounded-[24px] bg-black text-white">
+            <span className="font-mono-eyebrow text-[10px] text-[#DCEEB1]">
+              CHECKLIST COMERCIAL
+            </span>
+            <h3 className="font-heading text-xl sm:text-2xl font-bold tracking-[-0.025em] mt-2">
               ¿Qué elementos no pueden faltar en una cotización efectiva?
             </h3>
-            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs sm:text-sm text-zinc-200">
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm text-neutral-300">
               {[
                 'Folio único y fecha de vigencia para dar claridad sobre tus precios.',
                 'Desglose transparente por unidad, cantidad, precio unitario y descuentos.',
@@ -115,57 +122,62 @@ export default function EditorialSection() {
                 'Condiciones de pago, tiempos de entrega y datos bancarios visibles.',
                 'Firma digital o sello junto al espacio de aceptación del cliente.',
               ].map((tip, i) => (
-                <div key={i} className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#F7B718] shrink-0 mt-0.5" />
-                  <span>{tip}</span>
+                <div key={i} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#DCEEB1] shrink-0 mt-0.5" />
+                  <span className="leading-relaxed">{tip}</span>
                 </div>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Espacio publicitario intermedio (se muestra solo cuando anuncios están activos) */}
+        {/* Espacio publicitario intermedio (visible únicamente cuando anuncios están activos) */}
         <AdSlot slotId={SITE_CONFIG.adsense.slots.betweenEditorial} format="inArticle" />
 
-        {/* Ventajas pensadas para negocios */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wide">
-              <ShieldCheck className="w-3.5 h-3.5" /> Diseñado para emprendedores y negocios
+        {/* Ventajas pensadas para emprendedores */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-6 space-y-4">
+            <span className="font-mono-eyebrow inline-block px-3 py-1 rounded-full bg-[#C8E6CD] text-[11px] text-black">
+              PARA EMPRENDEDORES Y NEGOCIOS
             </span>
-            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#27272A] tracking-tight">
+            <h2 className="font-heading text-3xl sm:text-4xl font-bold text-black tracking-[-0.03em] leading-[1.1]">
               Agilidad, privacidad y presentación ejecutiva en un solo lugar
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              En <strong>BZart Web</strong> creamos herramientas prácticas para que dediques menos
-              tiempo a formatear documentos y más tiempo a cerrar ventas con una imagen impecable.
+            <p className="text-base text-[#555555] leading-relaxed">
+              En <strong className="text-black">BZart Web</strong> creamos herramientas prácticas
+              para que dediques menos tiempo a formatear documentos y más tiempo a cerrar ventas con
+              una imagen impecable.
             </p>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-sm text-[#555555] leading-relaxed">
               Trabaja al instante sin trámites complicados, personaliza cada detalle con los colores
               de tu logotipo y, cuando quieras llevar tu catálogo e historial contigo, inicia sesión
               en tu cuenta gratuita para consultarlos desde cualquier dispositivo.
             </p>
           </div>
 
-          <div className="lg:col-span-5 grid grid-cols-2 gap-3.5">
+          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {[
               {
                 icon: Lock,
+                bg: '#DCEEB1',
                 title: 'Uso inmediato',
                 desc: 'Empieza a cotizar al instante, sin bloqueos ni marcas de agua.',
               },
               {
                 icon: Cloud,
+                bg: '#C5B0F4',
                 title: 'Acceso multi-equipo',
                 desc: 'Inicia sesión cuando quieras para consultar tus documentos donde estés.',
               },
               {
                 icon: Palette,
+                bg: '#F4ECD6',
                 title: 'Identidad de marca',
                 desc: 'Extrae la paleta de tu logo y adapta la cabecera automáticamente.',
               },
               {
                 icon: FileSpreadsheet,
+                bg: '#C8E6CD',
                 title: 'PDF, Word y Excel',
                 desc: 'Descarga en formatos listos para enviar o seguir editando.',
               },
@@ -174,54 +186,56 @@ export default function EditorialSection() {
               return (
                 <div
                   key={card.title}
-                  className="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2"
+                  className="p-5 rounded-2xl border border-[#E6E6E6] bg-[#F7F7F5] space-y-3"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-[#103B58]/10 text-[#103B58] flex items-center justify-center">
-                    <Icon className="w-4 h-4" />
+                  <div
+                    className="w-10 h-10 rounded-xl text-black flex items-center justify-center"
+                    style={{ backgroundColor: card.bg }}
+                  >
+                    <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="font-heading text-xs font-bold text-[#27272A]">{card.title}</h3>
-                  <p className="text-[11px] text-[#5E6064] leading-relaxed">{card.desc}</p>
+                  <h3 className="font-heading text-sm font-bold text-black">{card.title}</h3>
+                  <p className="text-xs text-[#555555] leading-relaxed">{card.desc}</p>
                 </div>
               )
             })}
           </div>
         </div>
 
-        {/* Preguntas Frecuentes (Acordeón) */}
+        {/* Preguntas Frecuentes (Acordeón hairline minimalista Figma) */}
         <div>
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#73020C]">
-              <FileText className="w-3.5 h-3.5" /> Preguntas Frecuentes
+            <span className="font-mono-eyebrow text-[11px] text-[#555555]">
+              PREGUNTAS FRECUENTES
             </span>
-            <h2 className="font-heading mt-2 text-2xl sm:text-3xl font-extrabold text-[#27272A] tracking-tight">
+            <h2 className="font-heading mt-2 text-3xl font-bold text-black tracking-[-0.03em]">
               Dudas comunes sobre BZart Web — Cotiza
             </h2>
           </div>
 
-          <div className="mt-6 space-y-2.5">
+          <div className="mt-7 divide-y divide-[#E6E6E6] border-t border-b border-[#E6E6E6]">
             {FAQS.map((faq, idx) => {
               const isOpen = openFaq === idx
               return (
-                <div
-                  key={idx}
-                  className="rounded-xl border border-zinc-200 bg-white overflow-hidden"
-                >
+                <div key={idx} className="bg-white">
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                    className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-zinc-50 transition"
+                    className="w-full py-5 flex items-center justify-between gap-4 text-left hover:opacity-80 transition"
                   >
-                    <span className="text-sm font-bold text-[#27272A]">{faq.q}</span>
-                    <ChevronDown
-                      className={`w-4 h-4 text-zinc-400 shrink-0 transition-transform ${
-                        isOpen ? 'rotate-180 text-[#73020C]' : ''
+                    <span className="font-heading text-base font-semibold text-black">
+                      {faq.q}
+                    </span>
+                    <span
+                      className={`w-7 h-7 rounded-full border border-[#E6E6E6] flex items-center justify-center shrink-0 transition-all ${
+                        isOpen ? 'bg-black border-black text-white rotate-180' : 'text-black'
                       }`}
-                    />
+                    >
+                      <ChevronDown className="w-4 h-4" />
+                    </span>
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                      {faq.a}
-                    </div>
+                    <div className="pb-5 pr-10 text-sm text-[#555555] leading-relaxed">{faq.a}</div>
                   )}
                 </div>
               )

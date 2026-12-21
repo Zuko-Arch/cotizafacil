@@ -8,7 +8,7 @@ import React from 'react'
  */
 export default function BzartBrandMark({ variant = 'light', showToolBadge = true, size = 'md' }) {
   const isDark = variant === 'dark'
-  const brandFill = isDark ? '#FFFFFF' : '#27272A'
+  const brandFill = isDark ? '#FFFFFF' : '#000000'
   const heightClass = size === 'sm' ? 'h-5 sm:h-6' : 'h-6 sm:h-7'
   const textSizeClass =
     size === 'sm'
